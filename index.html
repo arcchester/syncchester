@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>SyncChester — Jira Cloud ↔ Azure DevOps</title>
+<meta name="description" content="Découvrez la synchronisation bidirectionnelle et auto-hébergée entre Jira Cloud et Azure Boards. Essayez la simulation avec des données fictives.">
+<style>
+:root{--ink:#112343;--muted:#536583;--line:#dbe4f2;--blue:#2457e6;--green:#007959;--soft:#edf3ff;--paper:#f7faff;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--ink);background:white}
+*{box-sizing:border-box}body,h1,h2,h3,p,figure{margin:0}body{line-height:1.55}button,a,select{font:inherit;color:inherit}button,select,summary{cursor:pointer}button{background:none;border:0;padding:0}a{text-decoration:none}a:hover,button:hover{color:var(--blue)}:focus-visible{outline:3px solid #558fff;outline-offset:4px}svg{width:19px;height:19px;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.wrap{width:min(1120px,92%);margin:auto}.row,.brand,.btn,.tag,.tools,.platform,.signal,.toggle,.state,.navlinks,.actions{display:flex;align-items:center;gap:10px}.row{justify-content:space-between}header{border-bottom:1px solid var(--line);background:white}nav{min-height:78px}.brand{font-size:22px;font-weight:760;letter-spacing:-.85px}.brand svg{width:37px;height:37px}.navlinks,.actions{gap:28px;font-size:14px;font-weight:550}.navlinks{color:#435473}.actions{gap:18px}.btn{background:var(--blue);color:white;border-radius:10px;padding:11px 18px;font-weight:600;justify-content:center;font-size:14px;box-shadow:0 3px 6px #254acf1a}.btn:hover{color:white;background:#163dc0}.btn svg{width:16px}.lang{display:flex;align-items:center;gap:5px}.lang svg{width:16px}.hero{position:relative;isolation:isolate;padding:58px 0 68px;background:radial-gradient(ellipse at center bottom,#dfeaff 0%,transparent 70%),linear-gradient(180deg,#fafcff,#f1f6ff);border-bottom:1px solid var(--line)}.hero:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(#9ab3df 0.95px,transparent 1.1px) 0 0/21px 21px;mask-image:linear-gradient(90deg,#0006,transparent 36%,transparent 64%,#0006)}
+.intro{text-align:center}.tag{width:fit-content;margin:0 auto;color:#244bb7;background:#edf3ff;border:1px solid #cfddfb;border-radius:30px;font-weight:600;font-size:13px;padding:5px 13px}.tag svg{width:16px}h1{font-size:clamp(44px,5.3vw,76px);letter-spacing:-.058em;line-height:1.08;margin:22px auto 18px;font-weight:740;text-wrap:balance}h1 span{color:var(--blue)}.intro p{max-width:690px;margin:auto;color:var(--muted);font-size:clamp(17px,1.6vw,20px);text-wrap:balance}
+#demo{margin:40px auto 0;max-width:1000px;background:white;box-shadow:0 26px 58px -28px #314e9145,0 3px 9px #4162a10a;border:1px solid #cedbf0;border-radius:21px;scroll-margin:12px;overflow:hidden}.bar,.log{padding:17px 28px;flex-wrap:wrap;font-size:14px}.bar{border-bottom:1px solid #e6edf7}.bar strong{font-size:15px}.tools{gap:18px}.hint,.tools,.log{color:var(--muted)}.hint{font-size:12px;padding:3px 8px;border-radius:6px;background:#f2f5fa}.toggle,.reset{font-size:13px;font-weight:550;gap:7px}.toggle:before{content:"";width:34px;height:20px;border-radius:13px;background:radial-gradient(circle at 10px 10px,white 6px,transparent 7px),#8899b3}.toggle[aria-checked=true]:before{background:radial-gradient(circle at 24px 10px,white 6px,transparent 7px),var(--blue)}.reset{display:flex;align-items:center}.reset svg{width:16px}
+.board{display:grid;grid-template-columns:1fr 16% 1fr;align-items:center;padding:30px 32px;background:linear-gradient(160deg,#f9fbff,#f2f6fd)}.card{background:white;padding:21px 23px;border:1px solid #d5e0f1;border-radius:15px;box-shadow:0 4px 10px #344b8109;min-width:0}.platform{font-size:17px;letter-spacing:-.35px;font-weight:650}.platform svg{width:30px;height:30px;stroke:none}.id{font-size:13px;color:var(--muted);font-weight:550}.card h3{font-size:20px;line-height:1.24;letter-spacing:-.5px;margin:22px 0 9px}.card p{color:var(--muted);font-size:14px;min-height:3.1em}.status{border-top:1px solid #e4eaf4;margin-top:20px;padding-top:16px;font-size:14px;color:var(--muted)}.selectbox{position:relative;display:inline-flex;align-items:center;border-radius:8px;background:#eaf1ff;color:#164ac5}.selectbox[data-v="0"]{background:#eff2f7;color:#43536c}.selectbox[data-v="2"]{background:#dbf6ee;color:#00664c}.selectbox svg{position:absolute;right:9px;pointer-events:none;width:15px}select{border:0;appearance:none;background:transparent;border-radius:8px;padding:8px 30px 8px 12px;font-size:14px;font-weight:650;max-width:100%}.bridge{text-align:center;font-weight:650;font-size:12px;color:#2457db}.wire{display:flex;align-items:center;justify-content:center;margin:22px 0 10px}.wire:before,.wire:after{content:"";flex:1;height:2px;background:repeating-linear-gradient(90deg,#86aafa 0 5px,transparent 5px 10px)}.orb{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;color:white;background:linear-gradient(140deg,#5286ff,#1546d9);box-shadow:0 5px 14px #2457e633,0 0 0 6px #e2ebff}.orb svg{width:27px;height:27px}.bridge.busy svg{animation:turn 1s linear infinite}.bridge.hold{color:#9e5100}.hold .orb{background:#a95600;box-shadow:0 0 0 6px #fff0db}@keyframes turn{to{transform:rotate(360deg)}}.signal{font-size:14px;font-weight:550}.signal:before{content:"";background:currentColor;height:8px;width:8px;border-radius:50%;flex-shrink:0}.signal{color:var(--green)}.log{border-top:1px solid #e2e9f4;gap:14px}.log .signal[data-mode="hold"]{color:#9e5100}.signal[data-mode="busy"]{color:#2457db}.resolve{display:flex;flex-wrap:wrap;gap:10px}.resolve button{color:#1546bf;font-weight:600;text-decoration:underline;text-underline-offset:3px}[hidden]{display:none!important}
+.block{padding:78px 0}.kicker{font-size:12px;text-transform:uppercase;font-weight:750;letter-spacing:.13em;color:#2457db;margin-bottom:11px}h2{font-size:clamp(30px,3.2vw,44px);line-height:1.15;letter-spacing:-.045em;text-wrap:balance}.features{display:grid;grid-template-columns:repeat(3,1fr);gap:42px;margin-top:38px}.features svg{color:var(--blue);width:43px;height:43px;background:var(--soft);padding:10px;border-radius:12px}.features h3{font-size:21px;letter-spacing:-.55px;margin:15px 0 7px}.features p,details p{color:var(--muted);font-size:16px}.faq{display:grid;grid-template-columns:1fr 1.7fr;gap:50px;border-top:1px solid var(--line)}details{border-bottom:1px solid var(--line);padding:18px 0}details:first-child{padding-top:0}summary{font-size:18px;letter-spacing:-.3px;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:15px}summary::-webkit-details-marker{display:none}summary:after{content:"+";color:var(--blue)}details[open] summary:after{content:"−"}details p{padding:12px 25px 2px 0}.contact{background:#10254c;color:white;padding:40px;border-radius:20px;gap:22px;flex-wrap:wrap}.contact h2{font-size:32px}.contact p{margin-top:8px;color:#d2dff9}.contact .btn{background:white;color:#153fb9}.contact .btn:hover{background:#eaf0ff}footer{padding:34px 0;font-size:13px;color:var(--muted);flex-wrap:wrap}footer .brand{font-size:18px;color:var(--ink)}
+@media(max-width:930px){.navlinks{display:none}.board{padding:20px 16px;grid-template-columns:1fr 14% 1fr}.card{padding:16px}.features{gap:24px}.faq{grid-template-columns:1fr;gap:28px}.bar,.log{padding:15px 18px}.card h3{font-size:18px}.platform{font-size:16px}}
+@media(max-width:730px){nav{min-height:65px}.brand{font-size:18px;gap:5px}.brand svg{width:30px}.actions{gap:12px}.actions .btn{padding:8px 10px;font-size:13px}.lang svg,.actions .btn svg{display:none}.hero{padding:35px 0 40px}h1{font-size:clamp(34px,8.3vw,48px);margin:18px 0 12px}.intro p{font-size:16px}.tag{font-size:12px}#demo{margin-top:26px;border-radius:16px}.bar,.log{gap:10px;padding:13px 15px}.tools,.bar>.state{width:100%;justify-content:space-between}.board{grid-template-columns:1fr;padding:14px}.bridge,.wire{display:flex;align-items:center;justify-content:center;margin:0}.bridge{gap:12px;padding:10px}.orb{width:32px;height:32px;box-shadow:0 0 0 4px #e2ebff}.orb svg{width:20px}.card h3{margin:12px 0 4px}.card p{min-height:0;font-size:13px}.status{margin-top:10px;padding-top:10px}.features,.faq{grid-template-columns:1fr}.block{padding:46px 0}.contact{padding:25px}.contact h2{font-size:26px}.contact .btn{padding:10px}.signal{font-size:13px}.log{font-size:13px}.platform svg{width:24px;height:24px}.id{font-size:12px}.features h3{margin-top:9px}footer{justify-content:center}}
+@media(prefers-reduced-motion:reduce){.bridge.busy svg{animation:none}}
+</style>
+</head>
+<body id="top">
+<svg aria-hidden="true" style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<symbol id="logo" viewBox="0 0 40 40"><rect x="1" y="1" width="38" height="38" rx="11" stroke="none" fill="#2457e6"/><path d="M9 20v-2a6 6 0 0 1 6-6h14m-5-5 5 5-5 5" stroke="white" stroke-width="3"/><path d="M31 20v2a6 6 0 0 1-6 6H11m5-5-5 5 5 5" stroke="#9df3ff" stroke-width="3"/></symbol>
+<symbol id="cycle" viewBox="0 0 24 24"><path d="M3 10a9 9 0 0 1 15-5l3 3m0-6v6h-6M21 14a9 9 0 0 1-15 5l-3-3m0 6v-6h6"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="server" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><path d="M6 6.5h.1M6 17.5h.1M10 6.5h7M10 17.5h7"/></symbol>
+</defs></svg>
+<header><nav class="row wrap" aria-label="Navigation">
+<a class="brand" href="#top"><svg aria-hidden="true"><use href="#logo"/></svg>SyncChester</a>
+<div class="navlinks"><a href="#demo" data-en="Interactive demo">Démo interactive</a><a href="#features" data-en="Features">Fonctionnalités</a><a href="#faq">FAQ</a></div>
+<div class="actions"><button id="language" class="lang" aria-label="Switch to English"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg><span data-en="FR">EN</span></button><a class="btn" href="#contact"><span data-en="Contact us">Contact</span><svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+</nav></header>
+<main>
+<div class="hero"><div class="wrap">
+<div class="intro">
+<div class="tag"><svg aria-hidden="true"><use href="#server"/></svg><span data-en="Self-hosted · Private preview">Auto-hébergé · Accès sur demande</span></div>
+<h1>Jira Cloud <span>↔</span> Azure DevOps</h1>
+<p data-en="Keep both teams in sync. Link Jira issues to Azure Boards tasks and choose which updates travel in each direction.">Chaque équipe garde son outil. Reliez vos tickets Jira aux tâches Azure Boards et choisissez les changements à synchroniser.</p>
+</div>
+<section id="demo" aria-labelledby="demo-title">
+<div class="row bar">
+<div class="state"><strong id="demo-title" data-en="Interactive demo">Démo interactive</strong><span class="hint" data-en="Sample data">Données fictives</span></div>
+<div class="tools">
+<button class="toggle" role="switch" aria-checked="true" id="auto" data-en="Auto-sync">Synchro automatique</button>
+<button class="reset" id="reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></svg><span data-en="Reset">Réinitialiser</span></button>
+</div></div>
+<div class="board">
+<article class="card">
+<div class="row"><div class="platform"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#2684ff" d="M10 2h18a2 2 0 0 1 2 2v18a8 8 0 0 1-8-8v-4h-4a8 8 0 0 1-8-8Z"/><path fill="#1265e1" d="M5 10h15a2 2 0 0 1 2 2v15a8 8 0 0 1-8-8v-1h-1a8 8 0 0 1-8-8Z"/><path fill="#0e4fb9" d="M0 18h12a2 2 0 0 1 2 2v12a8 8 0 0 1-8-7 8 8 0 0 1-6-7Z"/></svg>Jira Cloud</div><span class="id">DEMO-42</span></div>
+<h3 data-en="Add CSV export">Ajouter un export CSV</h3>
+<p data-en="Let users export the filtered order list as a spreadsheet.">Permettre à l’équipe d’exporter la liste des commandes filtrées.</p>
+<div class="row status"><label for="jira" data-en="Jira status">Statut Jira</label><div class="selectbox"><select id="jira"><option data-en="To do">À faire</option><option selected data-en="In progress">En cours</option><option data-en="Done">Terminé</option></select><svg aria-hidden="true"><use href="#down"/></svg></div></div>
+</article>
+<div class="bridge" aria-hidden="true"><div class="wire"><div class="orb"><svg><use href="#cycle"/></svg></div></div><span id="syncText"></span></div>
+<article class="card">
+<div class="row"><div class="platform"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#0877d1" d="m1 11 7-8v6l15-7 8 4v20l-8 5-14-6v4l-8-9zm7 1v10l15 3V8z" fill-rule="evenodd"/><path fill="#2499ed" d="M1 11 8 3v6l15-7v6L8 13v9l-7-2z"/></svg>Azure Boards</div><span class="id">#108</span></div>
+<h3 data-en="Add CSV export">Ajouter un export CSV</h3>
+<p data-en="Let users export the filtered order list as a spreadsheet.">Permettre à l’équipe d’exporter la liste des commandes filtrées.</p>
+<div class="row status"><label for="azure" data-en="Azure state">État Azure</label><div class="selectbox"><select id="azure" lang="en"><option>New</option><option selected>Active</option><option>Closed</option></select><svg aria-hidden="true"><use href="#down"/></svg></div></div>
+</article>
+</div>
+<div class="row log"><span class="signal" role="status" aria-live="polite" id="result"></span>
+<div class="resolve" hidden><button id="keep-jira" data-en="Use Jira status">Garder le statut Jira</button><button id="keep-azure" data-en="Use Azure state">Garder l’état Azure</button></div>
+<span id="help"></span></div>
+</section>
+</div></div>
+<section id="features" class="block wrap">
+<p class="kicker" data-en="From support to engineering">Du support au développement</p>
+<h2 data-en="One issue, two workflows">Un ticket, deux façons de travailler</h2>
+<div class="features">
+<article><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 15 6-6m-4-2 2-2a4.25 4.25 0 0 1 6 6l-2 2m-4 4-2 2a4.25 4.25 0 0 1-6-6l2-2"/></svg>
+<h3 data-en="Link the right tasks">Ciblez les bonnes tâches</h3>
+<p data-en="Preview a transfer before creating a task. Use a label or tag to automate creation from Jira, Azure Boards or both.">Prévisualisez le transfert avant de créer une tâche. Utilisez une étiquette pour automatiser la création depuis Jira, Azure Boards ou les deux.</p></article>
+<article><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h4m4 0h10M3 12h12m4 0h2M3 18h5m4 0h9"/><circle cx="9" cy="6" r="2"/><circle cx="17" cy="12" r="2"/><circle cx="10" cy="18" r="2"/></svg>
+<h3 data-en="Choose what moves">Choisissez les données</h3>
+<p data-en="For each linked pair, turn two-way sync on or off separately for descriptions, comments, attachments and statuses.">Pour chaque paire liée, activez séparément la synchronisation bidirectionnelle des descriptions, des commentaires, des pièces jointes et des statuts.</p></article>
+<article><svg aria-hidden="true"><use href="#server"/></svg>
+<h3 data-en="Run on your infrastructure">Gardez la main</h3>
+<p data-en="Run the engine on your own infrastructure. Check transfer history, pause updates and review conflicting edits in the web console.">Hébergez le moteur sur votre infrastructure. Consultez l’historique, suspendez les échanges et examinez les conflits dans la console web.</p></article>
+</div></section>
+<section id="faq" class="block wrap faq">
+<div><p class="kicker">FAQ</p><h2 data-en="Before you start">Avant de commencer</h2></div>
+<div>
+<details open><summary data-en="Does the demo connect to my projects?">La démo accède-t-elle à mes projets ?</summary>
+<p data-en="No. This simulation runs in your browser with sample tasks. Try pausing sync, choosing different states on both sides and switching it back on. In a real installation, checks run on a schedule.">Non. Cette simulation utilise des tâches fictives dans votre navigateur. Coupez la synchro, choisissez « Terminé » et « New », puis réactivez-la pour voir un conflit. En conditions réelles, les vérifications sont périodiques.</p></details>
+<details><summary data-en="What do I need for a pilot?">Comment préparer un essai ?</summary><p data-en="Prepare a test project in Jira Cloud and one in Azure DevOps Services. Use dedicated accounts, check who can read each project and map your workflow states before enabling writes. The demo mapping is an example.">Préparez un projet de test dans Jira Cloud et un autre dans Azure DevOps Services. Utilisez des comptes dédiés, vérifiez les accès et associez vos statuts avant d’autoriser les écritures. Les correspondances de la démo sont un exemple.</p></details>
+<details><summary data-en="Which changes need special care?">Quelles sont les limites de la synchronisation ?</summary><p data-en="The pilot supports plain text descriptions and eligible comments. Automatic copying applies to new eligible files up to 5 MiB after activation. Status updates require compatible transitions. Deletions never propagate.">Le pilote prend en charge les descriptions en texte simple et les commentaires admissibles. La copie automatique concerne les nouveaux fichiers autorisés de 5 Mio maximum après activation. Les transitions de statut doivent être compatibles. Les suppressions ne sont jamais répercutées.</p></details>
+<details><summary data-en="Where can I download SyncChester?">Où télécharger SyncChester ?</summary><p data-en="SyncChester is in private evaluation. There is no public installer yet. Contact us to discuss a test on your infrastructure.">SyncChester est en évaluation privée. Aucun installateur public n’est disponible pour le moment. Contactez-nous pour étudier un essai sur votre infrastructure.</p></details>
+</div></section>
+<section class="contact wrap row" id="contact"><div><h2 data-en="Interested in a pilot?">Envie de tester SyncChester ?</h2><p data-en="Tell us about your workflow. Please leave out credentials and customer data.">Décrivez votre besoin, sans identifiants ni données client.</p></div><a class="btn" href="mailto:support@sofentra.com?subject=SyncChester%20Pilot">support@sofentra.com <svg aria-hidden="true"><use href="#arrow"/></svg></a></section>
+</main>
+<footer class="row wrap"><a class="brand" href="#top"><svg aria-hidden="true"><use href="#logo"/></svg>SyncChester</a><span data-en="Independent software · Private preview">Logiciel indépendant · Évaluation privée</span></footer>
+<script>
+const el = id => document.getElementById(id)
+const controls = [el('jira'),el('azure')]
+const labels = [...document.querySelectorAll('[data-en]')]
+const french = labels.map(node => node.textContent)
+const description = document.querySelector('meta[name=description]')
+const frenchDescription = description.content
+let english = false
+let enabled = true
+let baseline = 1
+let pending
+let mode = 'ready'
+let source = 0
+const tr = (fr,en) => english ? en : fr
+function render() {
+  const busy = mode === 'busy'
+  const conflict = mode === 'conflict'
+  const hold = conflict || !enabled
+  const path = source === 0 ? 'Jira → Azure' : 'Azure → Jira'
+  const messages = {
+    ready:[tr('Synchronisé','In sync'),tr('Modifiez un statut dans l’une des deux cartes.','Change the status on either card.')],
+    busy:[path,tr('Mise à jour simulée…','Simulating an update…')],
+    synced:[path,tr('Statuts alignés. Essayez dans l’autre sens.','Statuses aligned. Try the other direction.')],
+    paused:[tr('En pause','Paused'),tr('Modifiez les statuts puis réactivez la synchro.','Change the statuses and resume auto-sync.')],
+    conflict:[tr('Conflit de statuts','Status conflict'),'']
+  }
+  controls.forEach(node => {node.parentElement.dataset.v=node.selectedIndex})
+  el('auto').setAttribute('aria-checked',String(enabled))
+  document.querySelector('.bridge').className='bridge'+(busy?' busy':hold?' hold':'')
+  el('syncText').textContent = mode === 'synced' ? tr('Synchronisé','In sync') : messages[mode][0]
+  el('result').dataset.mode=hold?'hold':busy?'busy':'ready'
+  el('result').textContent=messages[mode][0]
+  el('help').textContent=messages[mode][1]
+  el('help').hidden=conflict
+  document.querySelector('.resolve').hidden=!conflict
+}
+function transfer(from) {
+  window.clearTimeout(pending)
+  source=from
+  mode='busy'
+  render()
+  pending=window.setTimeout(()=>{
+    baseline=controls[from].selectedIndex
+    controls[1-from].selectedIndex=baseline
+    mode='synced'
+    render()
+  },650)
+}
+function compare() {
+  window.clearTimeout(pending)
+  const [left,right]=controls.map(node=>node.selectedIndex)
+  if(!enabled) mode='paused'
+  else if(left===right){baseline=left;mode='ready'}
+  else if(left!==baseline && right!==baseline) mode='conflict'
+  else return transfer(left!==baseline?0:1)
+  render()
+}
+controls.forEach(node=>node.addEventListener('change',compare))
+el('auto').onclick=()=>{enabled=!enabled;compare()}
+el('keep-jira').onclick=()=>transfer(0)
+el('keep-azure').onclick=()=>transfer(1)
+el('reset').onclick=()=>{
+  enabled=true
+  baseline=1
+  controls.forEach(node=>{node.selectedIndex=baseline})
+  compare()
+}
+el('language').onclick=()=>{
+  english=!english
+  document.documentElement.lang=english?'en':'fr'
+  el('language').setAttribute('aria-label',tr('Switch to English','Passer en français'))
+  description.content=tr(frenchDescription,'Explore self-hosted, two-way sync between Jira Cloud and Azure Boards using sample data.')
+  labels.forEach((node,i)=>{node.textContent=tr(french[i],node.dataset.en)})
+  render()
+}
+render()
+</script>
+</body>
+</html>
