@@ -1,0 +1,55 @@
+SyncChester 0.5.0-beta.3 · Third-party software and source guide
+
+The proprietary grant in LICENSE.txt does not restrict rights granted by
+third-party authors. Each installation includes THIRD-PARTY-NOTICES.txt,
+sbom.cdx.json and security.json. The Debian installer places these under
+/usr/share/syncchester-installer. For tar and Compose see the extracted
+directory. The inventories include build inputs that may be optimized away.
+
+Accompanying release file
+SyncChester-0.5.0-beta.3-third-party.zip
+
+Obtain this file from the same release as the binaries, free of charge.
+It contains third-party materials only. If the file is unavailable, contact
+support@sofentra.com with the version and architecture. Inside the archive,
+start with README.txt and the inventory CSV for your CPU. Check SHA256SUMS
+inside the archive for integrity. Its authenticity must be checked separately
+from the two binary manifests.
+
+Native engine and host controller
+• GraalVM Community 25.6.5.1 and OpenJDK 25.0.5.1. GPLv2 with Classpath exception
+  where expressly designated. See the Native Image terms, module notices
+  and upstream source archives. The exception does not apply to every file.
+• Logback Classic and Core 1.5.38 and Jakarta Annotations API 3.0.0 use
+  EPL 2.0 here. Source JARs are in epl/. No upstream modifications intended.
+  The third-party authors do not offer the SyncChester warranty or support.
+• Liquibase Core 5.0.4 is bundled for internal database migrations under
+  FSL-1.1-ALv2. Its competing-use limitation applies. No separate database
+  migration product is offered. See licenses/Liquibase-5.0.4.txt.
+• Other Java and web inputs retain their Apache, MIT, BSD, ISC, EDL and
+  other notices. Can I use data by Alexis Deveria and contributors is
+  included in the build inventory via caniuse-lite, under CC BY 4.0.
+  https://caniuse.com/ and https://creativecommons.org/licenses/by/4.0/
+• The host controller and container readiness probe use the Go 1.26.12 standard library under BSD terms.
+
+Container bundles
+• The application image and database image include separately licensed
+  system packages. The archive provides Debian-format sources, Alpine build
+  recipes, upstream source files, patches, copyright and common license texts.
+  See the respective source and version maps. A virtual dependency record
+  named .postgresql-rundeps contains no separate executable.
+• PostgreSQL 18.7 is supplied under the PostgreSQL License. Docker Library
+  PostgreSQL scripts retain the Docker PostgreSQL Authors' MIT terms.
+• The Alpine certificate bundle includes Mozilla data under MPL 2.0. The
+  corresponding certdata.txt is in the ca-certificates source archive.
+• Operating system packages installed separately by the host package manager
+  come from the host's repositories. Their terms and updates remain separate.
+
+All third-party marks identify their owners. No endorsement is implied.
+
+Source archive authentication
+Use SHA256SUMS-third-party and SHA256SUMS-third-party.asc in the same
+release. Check the signature with SyncChester-Releases.asc and confirm
+the fingerprint 3BF205A84283609A13BC1857F665BA31CD5D4F87 independently.
+Then check the ZIP against that manifest before opening it. The download
+page includes commands for both steps. Stop if any check fails.

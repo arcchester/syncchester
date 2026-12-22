@@ -1,0 +1,52 @@
+SyncChester 0.5.0-beta.3
+Internal use license for Linux and Docker · 22 December 2026
+
+Copyright © 2026 ArcChester SARL. All rights reserved in the proprietary work.
+Sofentra LLC distributes and licenses this release under authorization from
+ArcChester SARL. Contact support@sofentra.com for licensing questions.
+
+1. Grant
+Sofentra LLC grants the individual or legal entity accepting these terms a
+non-exclusive, royalty-free, non-transferable license to install, run and
+copy this version of SyncChester for its own internal activities, including
+evaluation and production. This includes internal test, backup, disaster
+recovery and documentation copies. Employees and contractors may operate
+it solely on your behalf under your control and these same limits.
+
+2. Limits
+Keep the notices with every copy. You may not redistribute the proprietary
+software, sublicense it, sell copies, bundle it for delivery to others or
+offer it as a service to third parties. No right to the proprietary source
+or to use the owners' brands is granted. You may share a link to the official
+download page. Other distribution arrangements require written permission.
+
+3. Independent rights
+These limits apply only to proprietary SyncChester material. Each third-party
+component retains its own license. Where applicable, rights to obtain source,
+modify, relink, reverse engineer for debugging modifications, copy or
+redistribute those components are preserved. Their terms prevail for them.
+Nothing here restricts rights that applicable law makes mandatory. See
+THIRD-PARTY-NOTICES.txt in the package and the accompanying third-party guide.
+
+4. Operation and data
+You control the projects, credentials, permissions and transfer rules. Obtain
+the rights needed to transfer content, comply with your service agreements
+and check who can access each destination. Validate changes in a sandbox,
+restrict network access and test restoration before relying on the service.
+You retain your rights in your data.
+
+5. Beta status
+Internal production use is permitted. This beta can still fail or cause
+unintended changes, data loss or interruption. To the extent allowed by law
+it is supplied as is, without warranties of fitness, uninterrupted service
+or error-free operation. This license includes no support commitment, service
+level, future version or compatibility guarantee. Mandatory rights and
+liabilities remain unaffected.
+
+6. Acceptance and duration
+Review these terms before installation. By installing or using the proprietary
+software you agree to them and confirm authority to do so. If you disagree,
+do not install or use it. The grant continues for this version while you
+comply. You may stop at any time. On termination of the grant, stop using
+and remove the proprietary copies, subject to lawful retention obligations.
+Third-party rights continue under their own terms.

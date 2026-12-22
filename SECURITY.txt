@@ -1,0 +1,57 @@
+SyncChester 0.5.0-beta.3 · Linux and Docker security review
+
+Scope
+The two target architectures were built and checked independently. Results
+describe these signed files and the database snapshot below. The beta allows
+internal production use. Validate rollback and recovery before relying on it.
+
+TLS
+The native engine uses GraalVM Community 25.6.5.1 with JDK 25.0.5.1. The
+Linux service checks the active trust roots before startup. The two withdrawn
+roots identified in the October Native Image advisory were absent from both
+engines. Isolated HTTPS tests accepted a trusted test chain and rejected an
+untrusted issuer and a mismatched IP. These are controlled regression tests,
+not tests against customer tenants or a complete set of incident chains.
+https://www.graalvm.org/uploads/native-image-advisory-oct-2026-cspu.pdf
+
+Containers
+The application image contains only the loader, libc, zlib, the application,
+a static Go readiness probe and supporting configuration, attribution and
+package records. The probe only checks the local readiness endpoint. The
+application has a read-only root filesystem. Both services run as non-root,
+drop all Linux capabilities and prohibit privilege escalation. The database
+image contains PostgreSQL 18.7 on Alpine and is separate from the application.
+
+Package assessment
+Trivy 0.77.0, database updated 2026-12-21T19:15:13 UTC.
+Each application image reports four medium findings on Ubuntu libc6. This
+classification uses Trivy and Ubuntu package priority. The generic CVSS 3
+scores for CVE-2026-146837 and CVE-2026-146838 are high (7.0 and 7.4).
+Both involve local settings. The supplied application image uses C.UTF-8,
+has no optional conversion modules or locale catalogs and runs as UID
+10001. Do not override LANG, LC_*, GCONV_PATH or NLSPATH or mount
+untrusted libraries. The regex and character conversion cases also require
+control over inputs. Keep resource headroom and review input limits.
+The beta exception ends at 00:00 UTC on 21 January 2027 or earlier if
+fixes or new risk information require review. Recheck before deployment.
+See the four
+entries in advisories.csv and their upstream references. All remain open.
+The native engine links libc directly. Missing direct symbol imports do not
+rule out indirect calls. Control the process environment, limit untrusted
+input and apply a refreshed image when fixes become available.
+
+The engine dependency inventory and Alpine package set returned zero matches.
+These checks cannot cover all compiled code, JDK internals, host packages
+or PostgreSQL built outside the Alpine package manager. Review upstream
+advisories and the platform support lifecycle independently. Keep the host
+patched. Do not install tools in the application container.
+
+Operations
+Confirm the full signing fingerprint independently. Verify the correct
+manifest and file before extraction. Keep access on loopback, change the
+initial password and protect database and key backups. Start with isolated
+projects. Review access rights on both sides before enabling automatic
+transfers. Stopping the service does not undo changes already sent.
+
+Report security concerns to support@sofentra.com. Exclude credentials,
+private keys, customer data and logs.

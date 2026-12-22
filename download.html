@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>SyncChester · Linux &amp; Docker · 0.5.0-beta.3</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#112343;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;background:#f7faff}
+header{background:white;border-bottom:1px solid #dbe4f2}main,nav,footer{width:min(1060px,92%);margin:auto}
+nav,footer,.row,.top,.brand,.choose,.files{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+nav{min-height:76px;font-size:14px;font-weight:600}.brand{gap:9px;font-size:22px;letter-spacing:-.8px;margin-right:auto}.brand svg{width:37px}
+a,button{color:#2150d8;text-underline-offset:4px}a:hover,button:hover{color:#0d349b}nav a,.btn{text-decoration:none}nav a{color:inherit}button{cursor:pointer;border:0;background:none;font:inherit;font-weight:600}a:focus-visible,button:focus-visible{outline:3px solid #6398ff;outline-offset:4px}
+.top{margin:48px 0 22px;align-items:flex-end}h1,h2,h3,p{margin:0}h1{font-size:clamp(36px,5vw,56px);line-height:1.12;letter-spacing:-.055em}h2{font-size:23px;letter-spacing:-.7px}h3{font-size:17px}p{color:#536583;margin-top:7px}small{font-size:13px;font-weight:600;color:#2150d8}.choose{gap:4px;background:#e7eefc;border-radius:11px;padding:4px}.choose button{color:#536583;padding:8px 18px;border-radius:8px;font-size:14px}.choose [aria-pressed=true]{box-shadow:0 1px 4px #10254c21;color:#204fcf;background:white}
+.os{display:grid;grid-template-columns:repeat(3,1fr);gap:17px;margin:24px 0}article,.guide{border-radius:18px;padding:24px;background:white;border:1px solid #d7e2f3;box-shadow:0 7px 18px #142c5d05}
+article{display:flex;flex-direction:column;gap:8px}article.active{border-color:#2457e6;box-shadow:0 0 0 1px #2457e6}article p{font-size:15px;flex:1;margin:0 0 14px}article svg{width:44px;height:44px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;color:#2457e6;background:#edf3ff;padding:10px;border-radius:12px;margin-bottom:4px}.later svg{color:#5d6f8f;background:#eef2f8}
+.btn,.soon{display:block;background:#2457e6;color:white;padding:12px 10px;text-align:center;border-radius:10px;font-size:15px;font-weight:600}.btn:hover{background:#143ec0;color:white}.soon{background:#edf1f8;color:#536583}.minor{font-size:13px;text-align:center;margin-top:4px}.later{background:#fcfdff}.guide{margin-top:30px;padding:clamp(18px,3vw,34px)}
+.files{justify-content:flex-start;gap:14px 24px;margin:15px 0;font-weight:550;font-size:14px}code,pre{font:13px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace}code{overflow-wrap:anywhere;background:#edf3ff;border-radius:5px;padding:3px 6px}pre{background:#10254c;color:#edf5ff;border-radius:12px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;padding:18px;margin:12px 0 22px}pre:focus{outline:2px solid #628aef}.guide .row{margin-top:24px;padding-top:21px;border-top:1px solid #e0e6f0}.guide .choose button{padding:6px 10px}.note{border-left:3px solid #92b4fa;padding:2px 14px;font-size:14px}.row>button{font-size:14px}footer{padding:28px 0 40px;font-size:14px;color:#536583}
+@media(max-width:800px){.os{grid-template-columns:1fr;gap:12px}article{display:grid;grid-template-columns:48px 1fr;align-items:center;padding:18px}article p,.minor,.btn,.soon{grid-column:1/-1}article p{margin-bottom:4px}.top{margin-top:30px}nav{gap:8px}.brand{font-size:18px}.brand svg{width:29px}.choose button{padding:8px 12px}.guide{margin-top:12px}.guide .choose button{padding:7px}.guide .row{gap:10px}}
+.terms{padding:17px 20px;border-left:4px solid #2457e6;background:#edf3ff;border-radius:4px 12px 12px 4px;margin-top:18px;font-size:15px}.terms details{margin-top:12px}.terms p{margin:5px 0 10px;max-width:85ch}.terms div{display:flex;flex-wrap:wrap;gap:6px 24px}.terms a{overflow-wrap:anywhere;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+</style>
+</head>
+<body>
+<header><nav><a class="brand" href="index.html"><svg viewBox="0 0 40 40" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="11" fill="#2457e6"/><path d="M9 20v-2a6 6 0 0 1 6-6h14m-5-5 5 5-5 5" stroke="white"/><path d="M31 20v2a6 6 0 0 1-6 6H11m5-5-5 5 5 5" stroke="#9df3ff"/></svg>SyncChester</a><a href="index.html#demo" data-en="Demo">Démo</a><button id="lang" data-en="FR" aria-label="Switch to English">EN</button></nav></header>
+<main>
+<div class="top"><div><small>SYNCHESTER &nbsp; / &nbsp; 0.5.0-beta.3</small>
+<h1 data-en="Downloads">Téléchargements</h1>
+<p data-en="Choose your server architecture. Use an isolated test environment.">Choisissez l’architecture du serveur. Utilisez un environnement de test isolé.</p></div>
+<div class="choose" role="group" aria-label="CPU"><button data-cpu="amd64" aria-pressed="true">x64 · AMD64</button><button data-cpu="arm64" aria-pressed="false">ARM64</button></div></div>
+<p class="note"><span data-en="On your Linux server, run">Sur votre serveur Linux, lancez</span> <code>uname -m</code> &nbsp; <code>x86_64</code> → AMD64 &nbsp; · &nbsp; <code>aarch64</code> → ARM64</p>
+<aside class="terms">
+<strong data-en="Free for internal use, including production">Gratuit pour un usage interne, production comprise</strong>
+<p data-en="Sofentra LLC distributes this beta. Redistribution of the proprietary software is prohibited. Test your TLS configuration and backups before using real data.">Sofentra LLC distribue cette bêta. La redistribution du logiciel propriétaire est interdite. Vérifiez la configuration TLS et la restauration avant d’utiliser des données réelles.</p>
+<div><a href="LICENSE.txt" data-en="License">Licence (EN)</a><a href="THIRD-PARTY.txt" data-en="Third-party software">Composants tiers (EN)</a><a href="SECURITY.txt" data-en="Security review">Bilan de sécurité (EN)</a><a href="advisories.csv" data-en="4 advisories (CSV)">4 avis (CSV)</a></div>
+<details><summary data-en="Third-party sources and notices · 682 MiB">Sources et licences tierces · 682 Mio</summary>
+<p data-en="Both architectures use this archive. Save all three files and the release public key below in one folder. Confirm the fingerprint independently. Run these commands in Bash before extracting. Stop on any error.">Les deux architectures utilisent cette archive. Enregistrez ces trois fichiers et la clé publique de diffusion proposée plus bas dans un même dossier. Confirmez l’empreinte par un canal indépendant. Exécutez ces commandes dans Bash avant extraction. Arrêtez-vous en cas d’erreur.</p>
+<div><a id="sources" href="../supplement/SyncChester-0.5.0-beta.3-third-party.zip" download="SyncChester-0.5.0-beta.3-third-party.zip">SyncChester-0.5.0-beta.3-third-party.zip</a><a id="sourceSums" href="../supplement/SHA256SUMS-third-party" download="SHA256SUMS-third-party">SHA256SUMS-third-party</a><a id="sourceSig" href="../supplement/SHA256SUMS-third-party.asc" download="SHA256SUMS-third-party.asc">SHA256SUMS-third-party.asc</a></div>
+<pre id="sourceCheck" tabindex="0"></pre><p>SHA-256 · <code>9c12adc8e0bd79cadecb758e1adf776599cc71a42bb41d055a36c7aff97fa166</code></p></details></aside>
+<div class="os">
+<article id="hostCard" class="active"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><path d="M6 6.5h.1M6 17.5h.1M10 6.5h7M10 17.5h7"/></svg><h2>Linux Server</h2><p data-en="Ubuntu 24.04 with systemd. The Debian package installs PostgreSQL as a dependency.">Ubuntu 24.04 avec systemd. Le paquet Debian installe PostgreSQL comme dépendance.</p>
+<a id="deb" class="btn" download></a><a id="tar" class="minor" download></a></article>
+<article id="dockerCard"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 10 5.5v10L12 23 2 17.5v-10ZM2 7.5 12 13l10-5.5M12 13v10M7 5l10 5.3"/></svg><h2>Docker</h2><p data-en="Linux with Compose v2 and OpenSSL. The native engine and PostgreSQL are both included for offline installation.">Linux avec Compose v2 et OpenSSL. Le moteur natif et PostgreSQL sont inclus pour une installation hors ligne.</p>
+<a id="docker" class="btn" download></a><a class="minor" href="#install" id="dockerGuide" data-en="Docker installation guide">Guide d’installation Docker</a></article>
+<article class="later"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M1 4 10.5 2.6v8.6H1zm11-1.6L23 1v10.2H12zm-11 10h9.5v8.7L1 19.7zm11 0h11V23l-11-1.6z"/></svg><h2>Windows Server</h2><p data-en="The x64 installer is in testing. No Windows download is available yet.">L’installateur x64 est en cours de test. Le téléchargement Windows n’est pas encore disponible.</p><span class="soon" lang="en">Coming soon</span><a class="minor" href="mailto:support@sofentra.com?subject=SyncChester%20Windows" data-en="Ask about Windows">Contacter l’équipe</a></article>
+</div>
+<section id="install" class="guide">
+<div class="row" style="border:0;margin:0;padding:0"><h2 data-en="Installation guide">Guide d’installation</h2><div class="choose" role="group" aria-label="Format"><button data-package="deb">.deb</button><button data-package="tar">.tar.gz</button><button data-package="docker">Docker</button></div></div>
+<div class="row"><h3 data-en="1. Verify the download">1. Vérifiez le téléchargement</h3><button data-copy="verify" data-en="Copy commands">Copier les commandes</button></div>
+<p data-en="Save these three files next to the selected package. Confirm the fingerprint independently with the publisher before continuing.">Enregistrez ces trois fichiers à côté du paquet choisi. Confirmez l’empreinte auprès de l’éditeur par un canal indépendant avant de continuer.</p>
+<div class="files"><a id="key" download data-en="Public GPG key">Clé publique GPG</a><a id="sums" download>SHA256SUMS</a><a id="sig" download data-en="Detached signature">Signature détachée</a></div>
+<code id="fingerprint">3BF205A84283609A13BC1857F665BA31CD5D4F87</code>
+<pre id="verify" tabindex="0"></pre>
+<p class="note" data-en="Run this block in Bash with GnuPG installed, in the download directory on your server. Stop if verification fails. Continue only when the selected file is marked OK.">Sur le serveur, ouvrez le dossier des téléchargements et exécutez ce bloc dans Bash avec GnuPG installé. Arrêtez-vous en cas d’échec. Continuez uniquement si le fichier choisi affiche OK.</p>
+<details><summary data-en="Why does GPG show an unknown trust level?">Pourquoi GPG indique-t-il un niveau de confiance inconnu ?</summary>
+<p data-en="Verification uses an empty keyring. The script checks the signature, the full fingerprint above and the package checksum. If the fingerprint differs from the one you confirmed with the publisher, stop.">La vérification utilise un trousseau vide. Le script contrôle la signature, l’empreinte complète ci-dessus et la somme de contrôle du paquet. Si cette empreinte diffère de celle confirmée auprès de l’éditeur, arrêtez l’installation.</p></details>
+<div class="row"><h3 id="method"></h3><button data-copy="commands" data-en="Copy commands">Copier les commandes</button></div><pre id="commands" tabindex="0"></pre>
+<details><summary data-en="Where are the licenses and security reports?">Où trouver les licences et le bilan de sécurité ?</summary><p data-en="Each package includes THIRD-PARTY-NOTICES.txt, sbom.cdx.json and security.json. For Debian, look in /usr/share/syncchester-installer. For Docker or tar, open the extracted directory.">Chaque paquet inclut THIRD-PARTY-NOTICES.txt, sbom.cdx.json et security.json. Sous Debian, consultez /usr/share/syncchester-installer. Pour les archives et Docker, ouvrez le dossier extrait.</p></details>
+<h3 data-en="3. Open the console">3. Ouvrez la console</h3>
+<p data-en="For a remote server, replace USER and SERVER and run the tunnel on your own computer. Keep the service on loopback.">Pour un serveur distant, remplacez USER et SERVER et lancez le tunnel depuis votre ordinateur. Gardez le service sur l’interface locale.</p>
+<pre tabindex="0">ssh -N -L 18091:127.0.0.1:18091 USER@SERVER</pre>
+<p><span data-en="Open">Ouvrez</span> <code>http://127.0.0.1:18091</code> <span data-en="and sign in as admin. The initial password is stored on the server in">et connectez-vous avec le compte admin. Le mot de passe initial se trouve sur le serveur dans</span> <code id="password"></code>.</p>
+<p data-en="Change the password and try DEMO-101 in the sandbox. Back up your database and keys before connecting any approved test projects.">Changez le mot de passe et essayez DEMO-101 dans le bac à sable. Sauvegardez la base et les clés avant de connecter des projets de test autorisés.</p>
+<div role="status" id="feedback"></div>
+</section>
+<noscript>Activez JavaScript pour sélectionner votre paquet. Enable JavaScript to choose a package.</noscript>
+</main>
+<footer><span>SyncChester · 0.5.0-beta.3</span><a href="mailto:support@sofentra.com">support@sofentra.com</a></footer>
+<script>
+const id = name => document.getElementById(name)
+if(location.protocol!=='file:')for(const link of document.querySelectorAll('.terms a[download]'))link.href='https://github.com/arcchester/syncchester/releases/download/v0.5.0-beta.3/'+link.download
+const labels = [...document.querySelectorAll('[data-en]')]
+const fr = labels.map(e=>e.textContent)
+let english=false, arch='amd64', format='deb'
+const t=(a,b)=>english?b:a
+const version='0.5.0-beta.3'
+const base=location.protocol==='file:'?'./files/':'https://github.com/arcchester/syncchester/releases/download/v'+version+'/'
+// Chrome may navigate to plain text from file URLs. Keep these small public
+// verification files byte-identical to the release assets for offline review.
+if(location.protocol==='file:'){
+ const metadata={
+  "SHA256SUMS-linux-amd64": "02f58c7e874247cf7bff355a6f3be41daab55ba0e35636b56d88006cc35012b2  SyncChester-0.5.0-beta.3-linux-amd64-docker.tar.gz\nd08be94f5af3695c32a4859dc665d82fe3a142038c50383948f0fd3196c01afd  SyncChester-0.5.0-beta.3-linux-amd64.deb\n07c345e9519f5cb98c991240cb00391d457dcdd50367f198b5dcbd3e6d53c01a  SyncChester-0.5.0-beta.3-linux-amd64.tar.gz\n",
+  "SHA256SUMS-linux-amd64.asc": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYIAB0WIQQ78gWoQoNgmhO8GFf2ZboxzV1PhwUCaynOVwAKCRD2ZboxzV1P\nh8c4AQDG7Pn0kQckqT+knDGGTrjkDbn5115O2sBAAkoB06iNTgEAz21Di2ZaOi5x\nh8NIdMylX0KygZ4O6F7eyJzGsXwzQwY=\n=llmH\n-----END PGP SIGNATURE-----\n",
+  "SHA256SUMS-linux-arm64": "3cc04e0449f3b690f60bdbc3cf6ad71b2d2dcd9cc4d8517ed227d60e9be41d44  SyncChester-0.5.0-beta.3-linux-arm64-docker.tar.gz\n979eb6fce6d3ef0cd58eba3f8c4532aceccb6b2427c27ffc98f2d69cb8bf1983  SyncChester-0.5.0-beta.3-linux-arm64.deb\n450b073197162b460ad1f481fbe3e98bf5a4ee72062cddab08919b9f6a2d1230  SyncChester-0.5.0-beta.3-linux-arm64.tar.gz\n",
+  "SHA256SUMS-linux-arm64.asc": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYIAB0WIQQ78gWoQoNgmhO8GFf2ZboxzV1PhwUCaynOWAAKCRD2ZboxzV1P\nh7kFAPwMZXj/YYoD2NBUO9GT/vkLPixGziJvVjN6SYFWqMfwMQEA7ibHoDRU/xPd\n58l9+YeKhTyxL1k0B9MAiI2D18jw7AY=\n=2ycT\n-----END PGP SIGNATURE-----\n",
+  "SyncChester-Releases.asc": "-----BEGIN PGP PUBLIC KEY BLOCK-----\n\nmDMEayl9cxYJKwYBBAHaRw8BAQdAvG9SlSi8ccYrvoGgDStgWZDQfkhR6Mc+giXM\nkjXqwsa0K1N5bmNDaGVzdGVyIFJlbGVhc2VzIDxzdXBwb3J0QHNvZmVudHJhLmNv\nbT6ImQQTFgoAQRYhBDvyBahCg2CaE7wYV/ZlujHNXU+HBQJrKX1zAhsDBQkDwmcA\nBQsJCAcCAiICBhUKCQgLAgQWAgMBAh4HAheAAAoJEPZlujHNXU+HGx0BAI53dQkV\nQ34VKmlzztsRxfZAMBwTLwzjzOhCycbJn93AAP0aatSGzlOOK6wrj3iH+/zWtAcr\nYTcrM4uGt6M22cAGDQ==\n=y8t8\n-----END PGP PUBLIC KEY BLOCK-----\n"
+}
+ Object.assign(metadata,{"SHA256SUMS-third-party": "9c12adc8e0bd79cadecb758e1adf776599cc71a42bb41d055a36c7aff97fa166  SyncChester-0.5.0-beta.3-third-party.zip\n", "SHA256SUMS-third-party.asc": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYIAB0WIQQ78gWoQoNgmhO8GFf2ZboxzV1PhwUCaynY6gAKCRD2ZboxzV1P\nh62fAQDle4shvXqaVPaCqGidX70ka7OSNErQIZoqyjdXBjDLxgD7BF9WgQ2Vb/R0\n3n9TT4B/vgPDNWNjHqwCbER/vmqklAU=\n=pDog\n-----END PGP SIGNATURE-----\n"})
+ for(const key of ['key','sums','sig','sourceSums','sourceSig']){
+  id(key).onclick=event=>{
+   const name=event.currentTarget.download
+   if(!metadata[name])return
+   event.preventDefault()
+   const link=document.createElement('a')
+   link.href='data:application/octet-stream;charset=utf-8,'+encodeURIComponent(metadata[name])
+   link.download=name
+   link.click()
+  }
+ }
+}
+function render(){
+ const stem='SyncChester-'+version+'-linux-'+arch
+ const sums='SHA256SUMS-linux-'+arch
+ const names={deb:stem+'.deb',tar:stem+'.tar.gz',docker:stem+'-docker.tar.gz',key:'SyncChester-Releases.asc',sums,sig:sums+'.asc'}
+ Object.entries(names).forEach(([k,name])=>{id(k).href=base+name;id(k).download=name;id(k).title=name})
+ const file=names[format]
+ const cpu=arch.toUpperCase()
+ id('deb').textContent=t('Télécharger','Download')+' .deb · '+cpu
+ id('docker').textContent=t('Télécharger','Download')+' Docker · '+cpu
+ id('tar').textContent=t('Archive native','Native archive')+' .tar.gz · '+cpu
+ id('sums').textContent=sums
+ id('method').textContent=t('2. Installer','2. Install')+' · '+({deb:'Ubuntu .deb',tar:'Ubuntu .tar.gz',docker:'Docker'})[format]+' · '+cpu
+ id('password').textContent=(format==='docker'?'.local':'/var/lib/syncchester')+'/secrets/admin_password'
+ id('hostCard').classList.toggle('active',format!=='docker')
+ id('dockerCard').classList.toggle('active',format==='docker')
+ document.querySelectorAll('[data-cpu]').forEach(e=>e.setAttribute('aria-pressed',e.dataset.cpu===arch))
+ document.querySelectorAll('[data-package]').forEach(e=>e.setAttribute('aria-pressed',e.dataset.package===format))
+ id('feedback').textContent=''
+ document.querySelectorAll('[data-copy]').forEach(e=>e.textContent=t('Copier les commandes','Copy commands'))
+ const verification=(sums,file)=>[
+  '(',
+  '  set -euo pipefail',
+  '  GNUPGHOME="$(mktemp -d)"',
+  '  export GNUPGHOME',
+  '  trap \'rm -rf -- "$GNUPGHOME"\' EXIT',
+  '  expected='+id('fingerprint').textContent,
+  '  gpg --batch --no-autostart --import '+names.key,
+  '  gpg --batch --no-autostart --no-auto-key-retrieve --status-fd=1 --verify '+sums+'.asc '+sums+' > "$GNUPGHOME/status"',
+  '  test "$(awk \'$2=="VALIDSIG"{print $3}\' "$GNUPGHOME/status")" = "$expected"',
+  '  ! grep -Eq " (EXPKEYSIG|EXPSIG|REVKEYSIG|KEYEXPIRED|SIGEXPIRED) " "$GNUPGHOME/status" || exit 1',
+  '  awk -v f="'+file+'" \'$2==f {print; n++} END {if(n!=1)exit 1}\' '+sums+' | sha256sum --check --strict',
+  ')'].join('\n')
+ id('verify').textContent=verification(sums,file)
+ id('sourceCheck').textContent=verification('SHA256SUMS-third-party','SyncChester-0.5.0-beta.3-third-party.zip')
+ const unpack='mkdir "$HOME/'+stem+(format==='docker'?'-docker':'')+'" &&\ncd "$HOME/'+stem+(format==='docker'?'-docker':'')+'" &&\ntar -xzf "$OLDPWD/'+file+'" &&\ncd syncchester &&\n'
+ id('commands').textContent=format==='deb'?
+  'sudo apt update &&\nsudo apt install ./'+file+' &&\nsudo syncchester setup --check &&\nsudo syncchester setup &&\nsudo syncchester status':
+  unpack+(format==='docker'?'./install.sh --check &&\n./install.sh &&\ndocker compose ps':'sudo ./install.sh --install-postgres &&\nsudo syncchester status')
+}
+id('lang').onclick=()=>{
+ english=!english
+ document.documentElement.lang=english?'en':'fr'
+ document.querySelectorAll('a[href^="index.html"]').forEach(a=>a.href='index.html'+(english?'?lang=en':'')+a.hash)
+ id('lang').setAttribute('aria-label',t('Switch to English','Passer en français'))
+ labels.forEach((e,i)=>e.textContent=t(fr[i],e.dataset.en))
+ render()
+}
+document.querySelectorAll('[data-cpu]').forEach(e=>e.onclick=()=>{arch=e.dataset.cpu;render()})
+document.querySelectorAll('[data-package]').forEach(e=>e.onclick=()=>{format=e.dataset.package;render()})
+for(const name of ['deb','tar','docker'])id(name).onclick=()=>{format=name;render()}
+id('dockerGuide').onclick=()=>{format='docker';render()}
+document.querySelectorAll('[data-copy]').forEach(e=>e.onclick=async()=>{
+ const block=id(e.dataset.copy)
+ try{await navigator.clipboard.writeText(block.textContent);id('feedback').textContent=t('Commandes copiées.','Commands copied.');e.textContent=t('Copié ✓','Copied ✓')}
+ catch{const range=document.createRange();range.selectNodeContents(block);const s=getSelection();s.removeAllRanges();s.addRange(range);e.textContent=t('Sélectionné · Ctrl/Cmd+C','Selected · Ctrl/Cmd+C')}
+})
+if(new URLSearchParams(location.search).get('lang')==='en') id('lang').click()
+else render()
+</script>
+</body></html>
