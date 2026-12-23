@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Install SyncChester on Linux or Docker | Jira and Azure DevOps</title>
+<meta name="description" content="Sync Jira Cloud and Azure DevOps. Download SyncChester for AMD64 or ARM64, verify the GPG signature and run your first local sync on Linux or Docker.">
+<link rel="sitemap" type="application/xml" href="https://arcchester.github.io/syncchester/sitemap.xml">
+<link rel="canonical" href="https://arcchester.github.io/syncchester/download.en.html">
+<link rel="alternate" hreflang="fr" href="https://arcchester.github.io/syncchester/download.html">
+<link rel="alternate" hreflang="en" href="https://arcchester.github.io/syncchester/download.en.html">
+<link rel="alternate" hreflang="x-default" href="https://arcchester.github.io/syncchester/download.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SyncChester">
+<meta property="og:url" content="https://arcchester.github.io/syncchester/download.en.html">
+<meta property="og:title" content="Install SyncChester on Linux or Docker | Jira and Azure DevOps">
+<meta property="og:description" content="Sync Jira Cloud and Azure DevOps. Download SyncChester for AMD64 or ARM64, verify the GPG signature and run your first local sync on Linux or Docker.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Install SyncChester on Linux or Docker | Jira and Azure DevOps">
+<meta name="twitter:description" content="Sync Jira Cloud and Azure DevOps. Download SyncChester for AMD64 or ARM64, verify the GPG signature and run your first local sync on Linux or Docker.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "url": "https://arcchester.github.io/syncchester/download.en.html", "name": "Install SyncChester on Linux or Docker | Jira and Azure DevOps", "description": "Sync Jira Cloud and Azure DevOps. Download SyncChester for AMD64 or ARM64, verify the GPG signature and run your first local sync on Linux or Docker.", "inLanguage": "en", "mainEntity": {"@type": "SoftwareApplication", "@id": "https://arcchester.github.io/syncchester/#software", "name": "SyncChester", "applicationCategory": "BusinessApplication", "operatingSystem": "Linux", "softwareVersion": "0.5.0-beta.4", "downloadUrl": "https://arcchester.github.io/syncchester/download.en.html", "license": "https://arcchester.github.io/syncchester/LICENSE.txt", "publisher": {"@type": "Organization", "name": "Sofentra LLC"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD", "url": "https://arcchester.github.io/syncchester/LICENSE.txt"}}}</script>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#112343;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;background:#f7faff}
+header{background:white;border-bottom:1px solid #dbe4f2}main,nav,footer{width:min(1060px,92%);margin:auto}
+nav,footer,.row,.top,.brand,.choose,.files{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+nav{min-height:76px;font-size:14px;font-weight:600}.brand{gap:9px;font-size:22px;letter-spacing:-.8px;margin-right:auto}.brand svg{width:37px}
+a,button{color:#2150d8;text-underline-offset:4px}a:hover,button:hover{color:#0d349b}nav a,.btn{text-decoration:none}nav a{color:inherit}button{cursor:pointer;border:0;background:none;font:inherit;font-weight:600}a:focus-visible,button:focus-visible{outline:3px solid #6398ff;outline-offset:4px}
+.top{margin:48px 0 22px;align-items:flex-end}h1,h2,h3,p{margin:0}h1{font-size:clamp(36px,5vw,56px);line-height:1.12;letter-spacing:-.055em}h2{font-size:23px;letter-spacing:-.7px}h3{font-size:17px}p{color:#536583;margin-top:7px}small{font-size:13px;font-weight:600;color:#2150d8}.choose{gap:4px;background:#e7eefc;border-radius:11px;padding:4px}.choose button{color:#536583;padding:8px 18px;border-radius:8px;font-size:14px}.choose [aria-pressed=true]{box-shadow:0 1px 4px #10254c21;color:#204fcf;background:white}
+.os{display:grid;grid-template-columns:repeat(3,1fr);gap:17px;margin:24px 0}article,.guide{border-radius:18px;padding:24px;background:white;border:1px solid #d7e2f3;box-shadow:0 7px 18px #142c5d05}
+article{display:flex;flex-direction:column;gap:8px}article.active{border-color:#2457e6;box-shadow:0 0 0 1px #2457e6}article p{font-size:15px;flex:1;margin:0 0 14px}article svg{width:44px;height:44px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;color:#2457e6;background:#edf3ff;padding:10px;border-radius:12px;margin-bottom:4px}.later svg{color:#5d6f8f;background:#eef2f8}
+.btn,.soon{display:block;background:#2457e6;color:white;padding:12px 10px;text-align:center;border-radius:10px;font-size:15px;font-weight:600}.btn:hover{background:#143ec0;color:white}.soon{background:#edf1f8;color:#536583}.minor{font-size:13px;text-align:center;margin-top:4px}.later{background:#fcfdff}.guide{margin-top:30px;padding:clamp(18px,3vw,34px)}
+.files{justify-content:flex-start;gap:14px 24px;margin:15px 0;font-weight:550;font-size:14px}code,pre{font:13px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace}code{overflow-wrap:anywhere;background:#edf3ff;border-radius:5px;padding:3px 6px}pre{background:#10254c;color:#edf5ff;border-radius:12px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;padding:18px;margin:12px 0 22px}pre:focus{outline:2px solid #628aef}.guide .row{margin-top:24px;padding-top:21px;border-top:1px solid #e0e6f0}.guide .choose button{padding:6px 10px}.note{border-left:3px solid #92b4fa;padding:2px 14px;font-size:14px}.row>button{font-size:14px}footer{padding:28px 0 40px;font-size:14px;color:#536583}
+@media(max-width:800px){.os{grid-template-columns:1fr;gap:12px}article{display:grid;grid-template-columns:48px 1fr;align-items:center;padding:18px}article p,.minor,.btn,.soon{grid-column:1/-1}article p{margin-bottom:4px}.top{margin-top:30px}nav{gap:8px}.brand{font-size:18px}.brand svg{width:29px}.choose button{padding:8px 12px}.guide{margin-top:12px}.guide .choose button{padding:7px}.guide .row{gap:10px}}
+.terms{padding:17px 20px;border-left:4px solid #2457e6;background:#edf3ff;border-radius:4px 12px 12px 4px;margin-top:18px;font-size:15px}.terms details{margin-top:12px}.terms p{margin:5px 0 10px;max-width:85ch}.terms div{display:flex;flex-wrap:wrap;gap:6px 24px}.terms a{overflow-wrap:anywhere;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.top>div:first-child{flex:1 1 630px;min-width:0}.top h1{font-size:clamp(32px,4.4vw,47px);text-wrap:balance}.top p{max-width:71ch}
+</style>
+</head>
+<body>
+<header><nav><a class="brand" href="index.en.html"><svg viewBox="0 0 40 40" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="11" fill="#2457e6"/><path d="M9 20v-2a6 6 0 0 1 6-6h14m-5-5 5 5-5 5" stroke="white"/><path d="M31 20v2a6 6 0 0 1-6 6H11m5-5-5 5 5 5" stroke="#9df3ff"/></svg>SyncChester</a><a href="index.en.html#demo" data-en="Demo" data-fr="Démo">Demo</a><a href="download.html" id="lang" data-en="FR" aria-label="Passer en français" data-fr="EN">FR</a></nav></header>
+<main>
+<div class="top"><div><small>SYNCHESTER &nbsp; / &nbsp; 0.5.0-beta.4</small>
+<h1 data-en="Install SyncChester on Linux or Docker" data-fr="Installer SyncChester sur Linux ou Docker">Install SyncChester on Linux or Docker</h1>
+<p data-en="Sync Jira Cloud issues and Azure DevOps work items in both directions. Choose AMD64 or ARM64 for your server, then test your first sync locally." data-fr="Synchronisez vos tickets Jira Cloud et vos tâches Azure DevOps dans les deux sens. Choisissez AMD64 ou ARM64, puis testez votre première synchronisation en local.">Sync Jira Cloud issues and Azure DevOps work items in both directions. Choose AMD64 or ARM64 for your server, then test your first sync locally.</p><p><a href="#install" data-en="Go to installation steps" data-fr="Voir les étapes d’installation">Go to installation steps</a> · <a href="https://github.com/arcchester/syncchester/releases/tag/v0.5.0-beta.4" data-en="Release notes on GitHub" data-fr="Notes de version sur GitHub">Release notes on GitHub</a></p></div>
+<div class="choose" role="group" aria-label="CPU"><button data-cpu="amd64" aria-pressed="true">x64 · AMD64</button><button data-cpu="arm64" aria-pressed="false">ARM64</button></div></div>
+<p class="note"><span data-en="On your Linux server, run" data-fr="Sur votre serveur Linux, lancez">On your Linux server, run</span> <code>uname -m</code> &nbsp; <code>x86_64</code> → AMD64 &nbsp; · &nbsp; <code>aarch64</code> → ARM64</p>
+<aside class="terms">
+<strong data-en="Free for internal use, including production" data-fr="Gratuit pour un usage interne, production comprise">Free for internal use, including production</strong>
+<p data-en="Sofentra LLC distributes this beta. Redistribution of the proprietary software is prohibited. Test your TLS configuration and backups before using real data." data-fr="Sofentra LLC distribue cette bêta. La redistribution du logiciel propriétaire est interdite. Vérifiez la configuration TLS et la restauration avant d’utiliser des données réelles.">Sofentra LLC distributes this beta. Redistribution of the proprietary software is prohibited. Test your TLS configuration and backups before using real data.</p>
+<div><a href="LICENSE.txt" data-en="License" data-fr="Licence (EN)">License</a><a href="THIRD-PARTY.txt" data-en="Third-party software" data-fr="Composants tiers (EN)">Third-party software</a><a href="SECURITY.txt" data-en="Security review" data-fr="Bilan de sécurité (EN)">Security review</a><a href="advisories.csv" data-en="4 advisories (CSV)" data-fr="4 avis (CSV)">4 advisories (CSV)</a></div>
+<details><summary data-en="Third-party sources and notices · 682 MiB" data-fr="Sources et licences tierces · 682 Mio">Third-party sources and notices · 682 MiB</summary>
+<p data-en="Both architectures use this archive. Save all three files and the release public key below in one folder. Confirm the fingerprint independently. Run these commands in Bash before extracting. Stop on any error." data-fr="Les deux architectures utilisent cette archive. Enregistrez ces trois fichiers et la clé publique de diffusion proposée plus bas dans un même dossier. Confirmez l’empreinte par un canal indépendant. Exécutez ces commandes dans Bash avant extraction. Arrêtez-vous en cas d’erreur.">Both architectures use this archive. Save all three files and the release public key below in one folder. Confirm the fingerprint independently. Run these commands in Bash before extracting. Stop on any error.</p>
+<div><a id="sources" href="https://github.com/arcchester/syncchester/releases/download/v0.5.0-beta.4/SyncChester-0.5.0-beta.4-third-party.zip" download="SyncChester-0.5.0-beta.4-third-party.zip">SyncChester-0.5.0-beta.4-third-party.zip</a><a id="sourceSums" href="https://github.com/arcchester/syncchester/releases/download/v0.5.0-beta.4/SHA256SUMS-third-party" download="SHA256SUMS-third-party">SHA256SUMS-third-party</a><a id="sourceSig" href="https://github.com/arcchester/syncchester/releases/download/v0.5.0-beta.4/SHA256SUMS-third-party.asc" download="SHA256SUMS-third-party.asc">SHA256SUMS-third-party.asc</a></div>
+<pre id="sourceCheck" tabindex="0"></pre><p>SHA-256 · <code>96fb2676e1b763b0913debdbf58a2498361095c55d09e4a9e3db02430879c8b5</code></p></details></aside>
+<div class="os">
+<article id="hostCard" class="active"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><path d="M6 6.5h.1M6 17.5h.1M10 6.5h7M10 17.5h7"/></svg><h2>Linux Server</h2><p data-en="Ubuntu 24.04 with systemd. The Debian package installs PostgreSQL as a dependency." data-fr="Ubuntu 24.04 avec systemd. Le paquet Debian installe PostgreSQL comme dépendance.">Ubuntu 24.04 with systemd. The Debian package installs PostgreSQL as a dependency.</p>
+<a id="deb" class="btn" download></a><a id="tar" class="minor" download></a></article>
+<article id="dockerCard"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 10 5.5v10L12 23 2 17.5v-10ZM2 7.5 12 13l10-5.5M12 13v10M7 5l10 5.3"/></svg><h2>Docker</h2><p data-en="Linux with Compose v2 and OpenSSL. The native engine and PostgreSQL are both included for offline installation." data-fr="Linux avec Compose v2 et OpenSSL. Le moteur natif et PostgreSQL sont inclus pour une installation hors ligne.">Linux with Compose v2 and OpenSSL. The native engine and PostgreSQL are both included for offline installation.</p>
+<a id="docker" class="btn" download></a><a class="minor" href="#install" id="dockerGuide" data-en="Docker installation guide" data-fr="Guide d’installation Docker">Docker installation guide</a></article>
+<article class="later"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M1 4 10.5 2.6v8.6H1zm11-1.6L23 1v10.2H12zm-11 10h9.5v8.7L1 19.7zm11 0h11V23l-11-1.6z"/></svg><h2>Windows Server</h2><p data-en="The x64 installer is in testing. No Windows download is available yet." data-fr="L’installateur x64 est en cours de test. Le téléchargement Windows n’est pas encore disponible.">The x64 installer is in testing. No Windows download is available yet.</p><span class="soon" lang="en">Coming soon</span><a class="minor" href="mailto:support@sofentra.com?subject=SyncChester%20Windows" data-en="Ask about Windows" data-fr="Contacter l’équipe">Ask about Windows</a></article>
+</div>
+<section id="install" class="guide">
+<div class="row" style="border:0;margin:0;padding:0"><h2 data-en="Installation guide for Linux and Docker" data-fr="Guide d’installation Linux et Docker">Installation guide for Linux and Docker</h2><div class="choose" role="group" aria-label="Format"><button data-package="deb">.deb</button><button data-package="tar">.tar.gz</button><button data-package="docker">Docker</button></div></div>
+<div class="row"><h3 data-en="Quick installation" data-fr="Installation rapide">Quick installation</h3><button data-copy="quick" data-en="Copy command" data-fr="Copier la commande">Copy command</button></div>
+<p data-en="For a fresh, isolated test server, choose the package above and paste this command into Bash. It detects the CPU, checks the installer checksum and verifies the signed package. Confirm the key fingerprint below independently." data-fr="Sur un serveur de test vierge et isolé, choisissez le format ci-dessus et collez cette commande dans Bash. Elle détecte le processeur, contrôle le script puis vérifie le paquet signé. Confirmez l’empreinte de la clé ci-dessous par un autre canal.">For a fresh, isolated test server, choose the package above and paste this command into Bash. It detects the CPU, checks the installer checksum and verifies the signed package. Confirm the key fingerprint below independently.</p>
+<p class="note" data-en="Requires Bash, curl, GnuPG, coreutils, awk and tar. Native packages need sudo. Review the license first." data-fr="Prévoyez Bash, curl, GnuPG, coreutils, awk et tar. Les paquets natifs nécessitent sudo. Lisez la licence avant l’installation.">Requires Bash, curl, GnuPG, coreutils, awk and tar. Native packages need sudo. Review the license first.</p>
+<p class="terms" id="dockerHelp" hidden data-en="Check docker info and docker compose version first. After a group change, start a new SSH session. Keep the installation directory and its hidden files." data-fr="Vérifiez docker info et docker compose version. Après un changement de groupe, ouvrez une nouvelle session SSH. Conservez le dossier d’installation et ses fichiers cachés.">Check docker info and docker compose version first. After a group change, start a new SSH session. Keep the installation directory and its hidden files.</p>
+<pre id="quick" tabindex="0" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre>
+<details><summary data-en="Inspect the installer before running it" data-fr="Examiner le script avant de le lancer">Inspect the installer before running it</summary><a href="https://github.com/arcchester/syncchester/releases/download/v0.5.0-beta.4/SyncChester-0.5.0-beta.4-install.sh" download="SyncChester-0.5.0-beta.4-install.sh">SyncChester-0.5.0-beta.4-install.sh</a><p>SHA-256 · <code>423d112a840c4797eade291714c95655716b1d6ba725cf5533f6f9b108e7d82d</code></p></details>
+<p class="note" data-en="Alternatively, follow steps 1 and 2 manually. After quick installation, skip to step 3." data-fr="Vous pouvez aussi effectuer les étapes 1 et 2 manuellement. Après une installation rapide, passez à l’étape 3.">Alternatively, follow steps 1 and 2 manually. After quick installation, skip to step 3.</p>
+<div class="row"><h3 data-en="1. Verify the download" data-fr="1. Vérifiez le téléchargement">1. Verify the download</h3><button data-copy="verify" data-en="Copy commands" data-fr="Copier les commandes">Copy commands</button></div>
+<p data-en="Save these three files next to the selected package. Confirm the fingerprint independently with the publisher before continuing." data-fr="Enregistrez ces trois fichiers à côté du paquet choisi. Confirmez l’empreinte auprès de l’éditeur par un canal indépendant avant de continuer.">Save these three files next to the selected package. Confirm the fingerprint independently with the publisher before continuing.</p>
+<div class="files"><a id="key" download data-en="Public GPG key" data-fr="Clé publique GPG">Public GPG key</a><a id="sums" download>SHA256SUMS</a><a id="sig" download data-en="Detached signature" data-fr="Signature détachée">Detached signature</a></div>
+<code id="fingerprint">3BF205A84283609A13BC1857F665BA31CD5D4F87</code>
+<pre id="verify" tabindex="0"></pre>
+<p class="note" data-en="Run this block in Bash with GnuPG installed, in the download directory on your server. Stop if verification fails. Continue only when the selected file is marked OK." data-fr="Sur le serveur, ouvrez le dossier des téléchargements et exécutez ce bloc dans Bash avec GnuPG installé. Arrêtez-vous en cas d’échec. Continuez uniquement si le fichier choisi affiche OK.">Run this block in Bash with GnuPG installed, in the download directory on your server. Stop if verification fails. Continue only when the selected file is marked OK.</p>
+<details><summary data-en="Why does GPG show an unknown trust level?" data-fr="Pourquoi GPG indique-t-il un niveau de confiance inconnu ?">Why does GPG show an unknown trust level?</summary>
+<p data-en="Verification uses an empty keyring. The script checks the signature, the full fingerprint above and the package checksum. If the fingerprint differs from the one you confirmed with the publisher, stop." data-fr="La vérification utilise un trousseau vide. Le script contrôle la signature, l’empreinte complète ci-dessus et la somme de contrôle du paquet. Si cette empreinte diffère de celle confirmée auprès de l’éditeur, arrêtez l’installation.">Verification uses an empty keyring. The script checks the signature, the full fingerprint above and the package checksum. If the fingerprint differs from the one you confirmed with the publisher, stop.</p></details>
+<div class="row"><h3 id="method"></h3><button data-copy="commands" data-en="Copy commands" data-fr="Copier les commandes">Copy commands</button></div><pre id="commands" tabindex="0"></pre>
+<details><summary data-en="Where are the licenses and security reports?" data-fr="Où trouver les licences et le bilan de sécurité ?">Where are the licenses and security reports?</summary><p data-en="Each package includes THIRD-PARTY-NOTICES.txt, sbom.cdx.json and security.json. For Debian, look in /usr/share/syncchester-installer. For Docker or tar, open the extracted directory." data-fr="Chaque paquet inclut THIRD-PARTY-NOTICES.txt, sbom.cdx.json et security.json. Sous Debian, consultez /usr/share/syncchester-installer. Pour les archives et Docker, ouvrez le dossier extrait.">Each package includes THIRD-PARTY-NOTICES.txt, sbom.cdx.json and security.json. For Debian, look in /usr/share/syncchester-installer. For Docker or tar, open the extracted directory.</p></details>
+<h3 data-en="3. Open the console" data-fr="3. Ouvrez la console">3. Open the console</h3>
+<p data-en="For a remote server, replace USER and SERVER and run the tunnel on your own computer. Keep the service on loopback." data-fr="Pour un serveur distant, remplacez USER et SERVER et lancez le tunnel depuis votre ordinateur. Gardez le service sur l’interface locale.">For a remote server, replace USER and SERVER and run the tunnel on your own computer. Keep the service on loopback.</p>
+<pre tabindex="0">ssh -N -L 18091:127.0.0.1:18091 USER@SERVER</pre>
+<p><span data-en="Open" data-fr="Ouvrez">Open</span> <code>http://127.0.0.1:18091</code> <span data-en="and sign in as admin. The initial password is stored on the server in" data-fr="et connectez-vous avec le compte admin. Le mot de passe initial se trouve sur le serveur dans">and sign in as admin. The initial password is stored on the server in</span> <code id="password"></code>.</p>
+<p class="note" id="passwordHelp"></p>
+<pre id="readPassword" tabindex="0"></pre>
+<h3 id="first-sync" data-en="4. Test your first sync without Jira or Azure credentials" data-fr="4. Testez la synchronisation sans identifiants Jira ou Azure">4. Test your first sync without Jira or Azure credentials</h3>
+<ol>
+<li data-en="Open Your first sync. Replace the initial password, then sign in again." data-fr="Dans Your first sync, remplacez le mot de passe initial puis reconnectez-vous.">Open Your first sync. Replace the initial password, then sign in again.</li>
+<li data-en="Choose Preview DEMO-101, check the title, then Create sample Task." data-fr="Cliquez sur Preview DEMO-101, vérifiez le titre puis cliquez sur Create sample Task.">Choose Preview DEMO-101, check the title, then Create sample Task.</li>
+<li data-en="Wait for the Task number, then choose Compare sample. Check that both titles match and the transfer is LINKED. No live projects are used." data-fr="Attendez le numéro de la tâche puis cliquez sur Compare sample. Vérifiez que les deux titres correspondent et que le transfert indique LINKED. Ce test reste local.">Wait for the Task number, then choose Compare sample. Check that both titles match and the transfer is LINKED. No live projects are used.</li>
+</ol>
+<p data-en="Before connecting real projects, follow the README backup procedure. Linux uses the syncchester cluster on port 55442. Docker uses the db service. Store the vault key separately." data-fr="Avant de connecter vos projets, suivez la procédure de sauvegarde du README. Linux utilise le cluster syncchester sur le port 55442. Docker utilise le service db. Conservez la clé de chiffrement séparément.">Before connecting real projects, follow the README backup procedure. Linux uses the syncchester cluster on port 55442. Docker uses the db service. Store the vault key separately.</p>
+<p><a href="https://github.com/arcchester/syncchester#first-sync-on-a-new-server" data-en="Installation and backup notes" data-fr="Installation et sauvegardes (EN)">Installation and backup notes</a></p>
+<div role="status" id="feedback"></div>
+</section>
+<noscript><a href="https://github.com/arcchester/syncchester/releases/tag/v0.5.0-beta.4" data-en="Download the signed packages on GitHub" data-fr="Télécharger les paquets signés sur GitHub">Download the signed packages on GitHub</a></noscript>
+</main>
+<footer><span>SyncChester · 0.5.0-beta.4</span><a href="mailto:support@sofentra.com">support@sofentra.com</a></footer>
+<script>
+const id = name => document.getElementById(name)
+if(location.protocol!=='file:')for(const link of document.querySelectorAll('.terms a[download]'))link.href='https://github.com/arcchester/syncchester/releases/download/v0.5.0-beta.4/'+link.download
+const labels = [...document.querySelectorAll('[data-en]')]
+const fr = labels.map(e=>e.dataset.fr ?? e.textContent)
+let english=document.documentElement.lang==='en', arch='amd64', format='deb'
+const t=(a,b)=>english?b:a
+const version='0.5.0-beta.4'
+const base='https://github.com/arcchester/syncchester/releases/download/v0.5.0-beta.4/'
+const command="(set -e; umask 077; d=$(mktemp -d); trap 'rm -rf -- \"$d\"' EXIT; curl -q -fsSL --proto =https --proto-redir =https --retry 2 --max-time 120 https://github.com/arcchester/syncchester/releases/download/v0.5.0-beta.4/SyncChester-0.5.0-beta.4-install.sh -o \"$d/setup\"; echo \"423d112a840c4797eade291714c95655716b1d6ba725cf5533f6f9b108e7d82d  $d/setup\" | sha256sum --check --strict; bash \"$d/setup\" "
+function render(){
+ const stem='SyncChester-'+version+'-linux-'+arch
+ const sums='SHA256SUMS-linux-'+arch
+ const names={deb:stem+'.deb',tar:stem+'.tar.gz',docker:stem+'-docker.tar.gz',key:'SyncChester-Releases.asc',sums,sig:sums+'.asc'}
+ Object.entries(names).forEach(([k,name])=>{id(k).href=base+name;id(k).download=name;id(k).title=name})
+ const file=names[format]
+ const cpu=arch.toUpperCase()
+ id('deb').textContent=t('Télécharger','Download')+' .deb · '+cpu
+ id('docker').textContent=t('Télécharger','Download')+' Docker · '+cpu
+ id('tar').textContent=t('Archive native','Native archive')+' .tar.gz · '+cpu
+ id('sums').textContent=sums
+ id('method').textContent=t('2. Installer','2. Install')+' · '+({deb:'Ubuntu .deb',tar:'Ubuntu .tar.gz',docker:'Docker'})[format]+' · '+cpu
+ id('password').textContent=(format==='docker'?'.local':'/var/lib/syncchester')+'/secrets/admin_password'
+ id('passwordHelp').textContent=format==='docker'?
+  t('Sur le serveur, ouvrez le dossier syncchester indiqué par l’installateur. Lisez le mot de passe en privé et gardez les fichiers cachés.', 'On the server, open the syncchester directory printed by the installer. Read the password privately and keep the hidden files.') :
+  t('Sur le serveur, utilisez sudo pour lire le mot de passe initial en privé. Ne le partagez jamais.', 'On the server, use sudo to read the initial password privately. Never share it.')
+ id('readPassword').textContent=(format==='docker'?'cat ':'sudo cat ')+id('password').textContent
+ id('hostCard').classList.toggle('active',format!=='docker')
+ id('dockerCard').classList.toggle('active',format==='docker')
+ document.querySelectorAll('[data-cpu]').forEach(e=>e.setAttribute('aria-pressed',e.dataset.cpu===arch))
+ document.querySelectorAll('[data-package]').forEach(e=>e.setAttribute('aria-pressed',e.dataset.package===format))
+ id('feedback').textContent=''
+ document.querySelectorAll('[data-copy]').forEach(e=>e.textContent=t('Copier les commandes','Copy commands'))
+ const verification=(sums,file)=>[
+  '(',
+  '  set -euo pipefail',
+  '  GNUPGHOME="$(mktemp -d)"',
+  '  export GNUPGHOME',
+  '  trap \'rm -rf -- "$GNUPGHOME"\' EXIT',
+  '  expected='+id('fingerprint').textContent,
+  '  gpg --batch --no-autostart --import '+names.key,
+  '  gpg --batch --no-autostart --no-auto-key-retrieve --status-fd=1 --verify '+sums+'.asc '+sums+' > "$GNUPGHOME/status"',
+  '  test "$(awk \'$2=="VALIDSIG"{print $3}\' "$GNUPGHOME/status")" = "$expected"',
+  '  ! grep -Eq " (EXPKEYSIG|EXPSIG|REVKEYSIG|KEYEXPIRED|SIGEXPIRED) " "$GNUPGHOME/status" || exit 1',
+  '  awk -v f="'+file+'" \'$2==f {print; n++} END {if(n!=1)exit 1}\' '+sums+' | sha256sum --check --strict',
+  ')'].join('\n')
+ id('verify').textContent=verification(sums,file)
+ id('sourceCheck').textContent=verification('SHA256SUMS-third-party','SyncChester-0.5.0-beta.4-third-party.zip')
+ id('quick').textContent=command+format+')'
+ id('dockerHelp').hidden=format!=='docker'
+ const unpack='mkdir "$HOME/'+stem+(format==='docker'?'-docker':'')+'" &&\ncd "$HOME/'+stem+(format==='docker'?'-docker':'')+'" &&\ntar -xzf "$OLDPWD/'+file+'" &&\ncd syncchester &&\n'
+ id('commands').textContent=format==='deb'?
+  'sudo apt update &&\nsudo apt install ./'+file+' &&\nsudo syncchester setup --check &&\nsudo syncchester setup &&\nsudo syncchester status':
+  unpack+(format==='docker'?'./install.sh --check &&\n./install.sh &&\ndocker compose ps':'sudo ./install.sh --install-postgres &&\nsudo syncchester status')
+}
+id('lang').onclick=event=>{
+  if(event.ctrlKey||event.metaKey||event.altKey||event.shiftKey)return
+  event.preventDefault()
+ english=!english
+ document.documentElement.lang=english?'en':'fr'
+  document.querySelectorAll('a[href^="index."]').forEach(a=>a.href=(english?'index.en.html':'index.html')+a.hash)
+  const routes=['download.html','download.en.html']
+  id('lang').href=routes[Number(!english)]+location.hash
+  const title=["Installer SyncChester sur Linux ou Docker | Jira et Azure DevOps", "Install SyncChester on Linux or Docker | Jira and Azure DevOps"][Number(english)], summary=["Synchronisez Jira Cloud et Azure DevOps. Téléchargez SyncChester pour AMD64 ou ARM64, vérifiez la signature GPG et testez votre première synchronisation.", "Sync Jira Cloud and Azure DevOps. Download SyncChester for AMD64 or ARM64, verify the GPG signature and run your first local sync on Linux or Docker."][Number(english)]
+  document.title=title
+  const canonical=document.querySelector('link[hreflang="'+document.documentElement.lang+'"]').href
+  document.querySelector('link[rel=canonical]').href=canonical
+  document.querySelector('meta[property="og:url"]').content=canonical
+  document.querySelectorAll('meta[property="og:title"],meta[name="twitter:title"]').forEach(m=>m.content=title)
+  document.querySelectorAll('meta[name=description],meta[property="og:description"],meta[name="twitter:description"]').forEach(m=>m.content=summary)
+  const json=document.querySelector('script[type="application/ld+json"]')
+  const data=JSON.parse(json.textContent)
+  Object.assign(data,{url:canonical,name:title,description:summary,inLanguage:document.documentElement.lang})
+  data.mainEntity.downloadUrl=english?'https://arcchester.github.io/syncchester/download.en.html':'https://arcchester.github.io/syncchester/download.html'
+  json.textContent=JSON.stringify(data)
+  if(location.protocol!=='file:')history.replaceState(null,'',routes[Number(english)]+location.hash)
+ id('lang').setAttribute('aria-label',t('Switch to English','Passer en français'))
+ labels.forEach((e,i)=>e.textContent=t(fr[i],e.dataset.en))
+ render()
+}
+document.querySelectorAll('[data-cpu]').forEach(e=>e.onclick=()=>{arch=e.dataset.cpu;render()})
+document.querySelectorAll('[data-package]').forEach(e=>e.onclick=()=>{format=e.dataset.package;render()})
+for(const name of ['deb','tar','docker'])id(name).onclick=()=>{format=name;render()}
+id('dockerGuide').onclick=()=>{format='docker';render()}
+document.querySelectorAll('[data-copy]').forEach(e=>e.onclick=async()=>{
+ const block=id(e.dataset.copy)
+ try{await navigator.clipboard.writeText(block.textContent);id('feedback').textContent=t('Commandes copiées.','Commands copied.');e.textContent=t('Copié ✓','Copied ✓')}
+ catch{const range=document.createRange();range.selectNodeContents(block);const s=getSelection();s.removeAllRanges();s.addRange(range);e.textContent=t('Sélectionné · Ctrl/Cmd+C','Selected · Ctrl/Cmd+C')}
+})
+if(!english && new URLSearchParams(location.search).get('lang')==='en') id('lang').click()
+else render()
+</script>
+</body></html>

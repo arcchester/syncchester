@@ -1,43 +1,59 @@
-# SyncChester
+# SyncChester — Jira Cloud and Azure DevOps sync
 
-**Connect Jira Cloud and Azure Boards on your own infrastructure.**
+SyncChester keeps **Jira Cloud issues and Azure Boards work items in sync in both directions**. Run it on your own Linux server or with Docker Compose. Choose which updates cross project boundaries and preview a transfer before turning on automation.
 
-When support opens a Jira issue, engineering can pick up a linked task in Azure DevOps Services. As the task moves forward, a mapped state change can update Jira. Both teams can follow the work in their own tools.
+**[Install SyncChester](https://arcchester.github.io/syncchester/download.en.html)** · [Try the interactive demo](https://arcchester.github.io/syncchester/index.en.html#demo) · [Installation en français](https://arcchester.github.io/syncchester/download.html) · [GitHub release](https://github.com/arcchester/syncchester/releases/tag/v0.5.0-beta.4)
+
+## How the Jira and Azure DevOps integration works
+
+A support agent labels a Jira issue for engineering. SyncChester creates a linked Azure Boards task. When an engineer closes the task, a status mapping can move the Jira issue to Done. Support can follow progress in Jira while engineering works in Azure DevOps Services.
+
+| What you want to do | How SyncChester handles it |
+| --- | --- |
+| Start with existing work | Link an issue to a work item and preview the transfer. |
+| Create new work automatically | Filter by labels or tags and enable creation in either direction. |
+| Choose what to sync | Sync titles and enable two-way updates separately for plain text descriptions, eligible comments, new eligible attachments up to 5 MiB and mapped statuses. |
+| Resolve conflicting edits | Review conflicts and transfer history in the web console. Deletions do not propagate. |
+
+Updates run on a schedule. Check project permissions and workflow mappings before sharing content between teams.
 
 ## Try the interactive demo
 
-Open [index.html](index.html) locally in a browser. Switch between French and English using the language button. The simulation runs offline with fictional tasks and makes no requests to either service.
+[Open the browser demo](https://arcchester.github.io/syncchester/index.en.html#demo). It uses fictional work items and makes no requests to Jira or Azure DevOps. You can also open the downloaded HTML file offline.
 
-1. Select **Done** in Jira and watch Azure Boards move to **Closed**.
-2. Select **Active** in Azure Boards and check that Jira returns to **In progress**.
-3. Turn off **Auto-sync**. Choose **Done** on the left and **New** on the right. Turn it back on and choose which side to keep.
+1. Set Jira to **Done** and watch Azure Boards move to **Closed**.
+2. Set Azure Boards to **Active** and check that Jira returns to **In progress**.
+3. Turn off **Auto-sync**. Choose **Done** in Jira and **New** in Azure Boards. Turn sync back on and choose which change to keep.
 4. Select **Reset** to restore the sample.
 
-## What the beta supports
+## Install on Linux or Docker
 
-- Preview a transfer or automate creation in either direction for selected labels and tags.
-- Track linked titles and configure two-way updates separately for plain text descriptions, eligible comments, new eligible attachments up to 5 MiB and mapped statuses.
-- Review conflicts and transfer history in the web console. Deletions do not propagate.
+The [0.5.0-beta.4 installation guide](https://arcchester.github.io/syncchester/download.en.html#install) covers six packages for AMD64 and ARM64. Start with a fresh, isolated host and synthetic data. Plan upgrades separately for existing installations.
 
-Actual updates run on a schedule and depend on permissions and compatible workflows. Start with isolated test projects and check that both audiences may see the content you transfer.
+| Environment | Package | Before you start |
+| --- | --- | --- |
+| Ubuntu Server 24.04 with systemd | Debian package (.deb) | Use sudo for setup and service management. |
+| Ubuntu Server 24.04 with systemd | Native archive (.tar.gz) | Extract in a new directory and follow the native installation steps. |
+| Linux with Docker Compose v2 and OpenSSL | Docker bundle (.tar.gz) | Keep the installation directory and hidden files. Both application and PostgreSQL images are included. |
 
-## Linux beta 0.5.0-beta.4
-
-[Choose your package and verify its signature](https://arcchester.github.io/syncchester/download.html) before installing. The download guide covers Ubuntu Server 24.04 and Linux Docker hosts, for amd64 and arm64. Use a fresh, isolated system with synthetic data. Windows Server is coming soon.
+Windows Server is coming soon.
 
 ### First sync on a new server
 
-1. Open the [installation guide](https://arcchester.github.io/syncchester/download.html#install). Choose the server format and copy the quick installation command into Bash. It detects the CPU, checks the bootstrap SHA-256, verifies the publisher signature and checks the selected package. Use a persistent directory for Docker. Existing installations require a separate migration plan.
-2. For Docker, check `docker info` and `docker compose version`. After changing group membership open a new SSH session. The bundle includes both images.
-3. Open the console over an SSH tunnel. Sign in as `admin`, replace the initial password and sign in again. Use **Your first sync** to preview **DEMO-101**, create one sample Task and compare the linked titles. This runs locally without cloud credentials.
-4. Before connecting projects, back up the database and keep the vault key separately. Use `sudo syncchester backup` for the dedicated Linux cluster on port 55442. For Docker, use the bundled README to dump the Compose database. Rehearse recovery on an isolated copy.
+1. For Docker, check `docker info` and `docker compose version`. Start a new SSH session after any group change.
+2. Choose the format in the [installation guide](https://arcchester.github.io/syncchester/download.en.html#install). Confirm the release key fingerprint independently with the publisher. Run the quick installation command in Bash. It detects the CPU, checks the installer SHA-256 and verifies the signed manifest and selected package.
+3. Keep the console on loopback and connect through the SSH tunnel in the guide. Sign in as `admin`, change the initial password and sign in again.
+4. In **Your first sync**, preview **DEMO-101**, create one sample Task and compare the titles. Look for **LINKED**. This test runs locally without cloud credentials.
+5. Before connecting real projects, back up the database and keep the vault key separately. Use `sudo syncchester backup` for the dedicated Linux cluster on port 55442. For Docker, follow the bundled README to dump the Compose database. Rehearse recovery on an isolated copy.
 
 ### Manual installation
 
-The Debian package provides `sudo syncchester setup --check` and `sudo syncchester setup`. For Docker, extract the bundle in a persistent directory and run `./install.sh --check` before `./install.sh`. Keep the local console on loopback. Follow the guide for remote access, initial sign-in and verification.
+Verify the package before setup. The Debian package provides `sudo syncchester setup --check` and `sudo syncchester setup`. For Docker, extract the bundle in a persistent directory and run `./install.sh --check` before `./install.sh`. See the [manual steps and verification commands](https://arcchester.github.io/syncchester/download.en.html#install) for each format.
 
-The [third-party ZIP](https://github.com/arcchester/syncchester/releases/download/v0.5.0-beta.4/SyncChester-0.5.0-beta.4-third-party.zip) covers both architectures. Verify its own [manifest](https://github.com/arcchester/syncchester/releases/download/v0.5.0-beta.4/SHA256SUMS-third-party) with the [detached signature](https://github.com/arcchester/syncchester/releases/download/v0.5.0-beta.4/SHA256SUMS-third-party.asc) and the same release key before checking the ZIP. The [download guide](https://arcchester.github.io/syncchester/download.html) includes the verification commands. Keep this source archive available alongside the binaries.
+## Security, licensing and support
 
-## Availability
+Read the [security assessment](SECURITY.txt) and [four open glibc advisories](advisories.csv) before deploying this beta. The release includes a [third-party source archive](https://github.com/arcchester/syncchester/releases/download/v0.5.0-beta.4/SyncChester-0.5.0-beta.4-third-party.zip) for both architectures. Check its [manifest](https://github.com/arcchester/syncchester/releases/download/v0.5.0-beta.4/SHA256SUMS-third-party) and [detached signature](https://github.com/arcchester/syncchester/releases/download/v0.5.0-beta.4/SHA256SUMS-third-party.asc) with the same release key. Keep this archive alongside the binaries.
 
-SyncChester is proprietary software. This repository contains the product overview, simulation and download guide. Sofentra LLC distributes the Linux and Docker beta under a [free internal use license](LICENSE.txt) that includes production. Redistribution of proprietary binaries is prohibited. Test on an isolated host before relying on this beta. Review the [third-party terms](THIRD-PARTY.txt), [security assessment](SECURITY.txt) and [4 advisories](advisories.csv). For pilot enquiries, contact [support@sofentra.com](mailto:support@sofentra.com). Please exclude credentials, customer data and logs.
+SyncChester is proprietary. Sofentra LLC distributes this beta under a [free internal use license](LICENSE.txt) that includes production. Redistribution of proprietary binaries is prohibited. [Third-party components](THIRD-PARTY.txt) retain their own terms.
+
+For help with a pilot, contact [support@sofentra.com](mailto:support@sofentra.com). Please exclude credentials, customer data and logs.
