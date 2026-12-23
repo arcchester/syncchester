@@ -1,5 +1,5 @@
-SyncChester 0.5.0-beta.3
-Internal use license for Linux and Docker · 22 December 2026
+SyncChester 0.5.0-beta.4
+Internal use license for Linux and Docker · 23 December 2026
 
 Copyright © 2026 ArcChester SARL. All rights reserved in the proprietary work.
 Sofentra LLC distributes and licenses this release under authorization from

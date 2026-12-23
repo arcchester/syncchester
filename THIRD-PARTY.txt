@@ -1,4 +1,4 @@
-SyncChester 0.5.0-beta.3 · Third-party software and source guide
+SyncChester 0.5.0-beta.4 · Third-party software and source guide
 
 The proprietary grant in LICENSE.txt does not restrict rights granted by
 third-party authors. Each installation includes THIRD-PARTY-NOTICES.txt,
@@ -7,7 +7,7 @@ sbom.cdx.json and security.json. The Debian installer places these under
 directory. The inventories include build inputs that may be optimized away.
 
 Accompanying release file
-SyncChester-0.5.0-beta.3-third-party.zip
+SyncChester-0.5.0-beta.4-third-party.zip
 
 Obtain this file from the same release as the binaries, free of charge.
 It contains third-party materials only. If the file is unavailable, contact
@@ -26,6 +26,8 @@ Native engine and host controller
 • Liquibase Core 5.0.4 is bundled for internal database migrations under
   FSL-1.1-ALv2. Its competing-use limitation applies. No separate database
   migration product is offered. See licenses/Liquibase-5.0.4.txt.
+• Apache Tomcat Embed Core, EL and WebSocket 11.0.29 are distributed
+  under Apache License 2.0. See the notices for each architecture.
 • Other Java and web inputs retain their Apache, MIT, BSD, ISC, EDL and
   other notices. Can I use data by Alexis Deveria and contributors is
   included in the build inventory via caniuse-lite, under CC BY 4.0.

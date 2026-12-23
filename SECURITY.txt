@@ -1,4 +1,4 @@
-SyncChester 0.5.0-beta.3 · Linux and Docker security review
+SyncChester 0.5.0-beta.4 · Linux and Docker security review
 
 Scope
 The two target architectures were built and checked independently. Results
@@ -23,7 +23,7 @@ drop all Linux capabilities and prohibit privilege escalation. The database
 image contains PostgreSQL 18.7 on Alpine and is separate from the application.
 
 Package assessment
-Trivy 0.77.0, database updated 2026-12-21T19:15:13 UTC.
+Trivy 0.77.0, database updated 2026-12-22T13:16:59 UTC.
 Each application image reports four medium findings on Ubuntu libc6. This
 classification uses Trivy and Ubuntu package priority. The generic CVSS 3
 scores for CVE-2026-146837 and CVE-2026-146838 are high (7.0 and 7.4).
@@ -32,14 +32,14 @@ has no optional conversion modules or locale catalogs and runs as UID
 10001. Do not override LANG, LC_*, GCONV_PATH or NLSPATH or mount
 untrusted libraries. The regex and character conversion cases also require
 control over inputs. Keep resource headroom and review input limits.
-The beta exception ends at 00:00 UTC on 21 January 2027 or earlier if
+The exception applies only to 0.5.0-beta.4. It ends at 00:00 UTC on 21 January 2027 or earlier if
 fixes or new risk information require review. Recheck before deployment.
-See the four
-entries in advisories.csv and their upstream references. All remain open.
+See the four entries in advisories.csv and their upstream references. All remain open.
 The native engine links libc directly. Missing direct symbol imports do not
 rule out indirect calls. Control the process environment, limit untrusted
 input and apply a refreshed image when fixes become available.
 
+We rechecked the four Ubuntu advisories on 23 December 2026.
 The engine dependency inventory and Alpine package set returned zero matches.
 These checks cannot cover all compiled code, JDK internals, host packages
 or PostgreSQL built outside the Alpine package manager. Review upstream

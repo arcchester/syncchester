@@ -21,13 +21,22 @@ Open [index.html](index.html) locally in a browser. Switch between French and En
 
 Actual updates run on a schedule and depend on permissions and compatible workflows. Start with isolated test projects and check that both audiences may see the content you transfer.
 
-## Linux beta 0.5.0-beta.3
+## Linux beta 0.5.0-beta.4
 
 [Choose your package and verify its signature](https://arcchester.github.io/syncchester/download.html) before installing. The download guide covers Ubuntu Server 24.04 and Linux Docker hosts, for amd64 and arm64. Use a fresh, isolated system with synthetic data. Windows Server is coming soon.
 
+### First sync on a new server
+
+1. Open the [installation guide](https://arcchester.github.io/syncchester/download.html#install). Choose the server format and copy the quick installation command into Bash. It detects the CPU, checks the bootstrap SHA-256, verifies the publisher signature and checks the selected package. Use a persistent directory for Docker. Existing installations require a separate migration plan.
+2. For Docker, check `docker info` and `docker compose version`. After changing group membership open a new SSH session. The bundle includes both images.
+3. Open the console over an SSH tunnel. Sign in as `admin`, replace the initial password and sign in again. Use **Your first sync** to preview **DEMO-101**, create one sample Task and compare the linked titles. This runs locally without cloud credentials.
+4. Before connecting projects, back up the database and keep the vault key separately. Use `sudo syncchester backup` for the dedicated Linux cluster on port 55442. For Docker, use the bundled README to dump the Compose database. Rehearse recovery on an isolated copy.
+
+### Manual installation
+
 The Debian package provides `sudo syncchester setup --check` and `sudo syncchester setup`. For Docker, extract the bundle in a persistent directory and run `./install.sh --check` before `./install.sh`. Keep the local console on loopback. Follow the guide for remote access, initial sign-in and verification.
 
-The [third-party ZIP](https://github.com/arcchester/syncchester/releases/download/v0.5.0-beta.3/SyncChester-0.5.0-beta.3-third-party.zip) covers both architectures. Verify its own [manifest](https://github.com/arcchester/syncchester/releases/download/v0.5.0-beta.3/SHA256SUMS-third-party) with the [detached signature](https://github.com/arcchester/syncchester/releases/download/v0.5.0-beta.3/SHA256SUMS-third-party.asc) and the same release key before checking the ZIP. The [download guide](https://arcchester.github.io/syncchester/download.html) includes the verification commands. Keep this source archive available alongside the binaries.
+The [third-party ZIP](https://github.com/arcchester/syncchester/releases/download/v0.5.0-beta.4/SyncChester-0.5.0-beta.4-third-party.zip) covers both architectures. Verify its own [manifest](https://github.com/arcchester/syncchester/releases/download/v0.5.0-beta.4/SHA256SUMS-third-party) with the [detached signature](https://github.com/arcchester/syncchester/releases/download/v0.5.0-beta.4/SHA256SUMS-third-party.asc) and the same release key before checking the ZIP. The [download guide](https://arcchester.github.io/syncchester/download.html) includes the verification commands. Keep this source archive available alongside the binaries.
 
 ## Availability
 
