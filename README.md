@@ -58,7 +58,7 @@ Verify the package before setup. The Debian package provides `sudo syncchester s
 
 ## Security, licensing and support
 
-Read the [security assessment](SECURITY.txt) and [the original release scan](advisories.csv) before installing SyncChester. The release includes a [third-party source archive](https://github.com/arcchester/syncchester/releases/download/v0.5.0-beta.4/SyncChester-0.5.0-beta.4-third-party.zip) for both architectures. Check its [manifest](https://github.com/arcchester/syncchester/releases/download/v0.5.0-beta.4/SHA256SUMS-third-party) and [detached signature](https://github.com/arcchester/syncchester/releases/download/v0.5.0-beta.4/SHA256SUMS-third-party.asc) with the same release key. Keep this archive alongside the binaries.
+Read the [security assessment](SECURITY.txt) and [the original release scan](advisories.csv) before installing SyncChester. The release includes a [third-party source archive](https://github.com/arcchester/syncchester/releases/download/v0.5.0/SyncChester-0.5.0-third-party.zip) for both architectures. Check its [manifest](https://github.com/arcchester/syncchester/releases/download/v0.5.0/SHA256SUMS-third-party) and [detached signature](https://github.com/arcchester/syncchester/releases/download/v0.5.0/SHA256SUMS-third-party.asc) with the same release key. Keep this archive alongside the binaries.
 
 SyncChester is proprietary. Sofentra LLC distributes SyncChester under a [free internal use license](LICENSE.txt) that includes production. Redistribution of proprietary binaries is prohibited. [Third-party components](THIRD-PARTY.txt) retain their own terms.
 
