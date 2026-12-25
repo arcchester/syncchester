@@ -1,8 +1,8 @@
-SyncChester · Maintenance update · 25 December 2026
+SyncChester 0.5.0 · Security review · 25 December 2026
 
-Free Linux and Docker downloads remain available for evaluation. The license
-has not changed. Avoid new production deployments while these findings are
-open. Use synthetic data and isolated systems. No Windows release is planned.
+SyncChester 0.5.0 uses the original signed 0.5.0-beta.4 build unchanged.
+The same license, package checksums and security findings apply. Avoid new production deployments while these findings are
+open. Use synthetic data and isolated systems. The server runs on Linux.
 
 A fresh Trivy scan of the published component inventories found the following
 version matches on AMD64 and ARM64. These do not demonstrate exploitability
