@@ -4,6 +4,12 @@ SyncChester keeps **Jira Cloud issues and Azure Boards work items in sync in bot
 
 **[Install SyncChester](https://arcchester.github.io/syncchester/download.en.html)** · [Try the interactive demo](https://arcchester.github.io/syncchester/index.en.html#demo) · [Installation en français](https://arcchester.github.io/syncchester/download.html) · [GitHub release](https://github.com/arcchester/syncchester/releases/tag/v0.5.0-beta.4)
 
+## Maintenance status
+
+Linux and Docker downloads remain free for internal use under the included license. Feature development is paused. Security monitoring continues. Use isolated test systems with synthetic data while the [security findings](SECURITY.txt) remain open. No release date is promised.
+
+[Request a feature](mailto:support@sofentra.com?subject=SyncChester%20%7C%20Feature%20request) · [Contact us for professional support](mailto:support@sofentra.com?subject=SyncChester%20%7C%20Professional%20support)
+
 ## How the Jira and Azure DevOps integration works
 
 A support agent labels a Jira issue for engineering. SyncChester creates a linked Azure Boards task. When an engineer closes the task, a status mapping can move the Jira issue to Done. Support can follow progress in Jira while engineering works in Azure DevOps Services.
@@ -36,7 +42,7 @@ The [0.5.0-beta.4 installation guide](https://arcchester.github.io/syncchester/d
 | Ubuntu Server 24.04 with systemd | Native archive (.tar.gz) | Extract in a new directory and follow the native installation steps. |
 | Linux with Docker Compose v2 and OpenSSL | Docker bundle (.tar.gz) | Keep the installation directory and hidden files. Both application and PostgreSQL images are included. |
 
-Windows Server is coming soon.
+Windows development is on hold.
 
 ### First sync on a new server
 
@@ -52,7 +58,7 @@ Verify the package before setup. The Debian package provides `sudo syncchester s
 
 ## Security, licensing and support
 
-Read the [security assessment](SECURITY.txt) and [four open glibc advisories](advisories.csv) before deploying this beta. The release includes a [third-party source archive](https://github.com/arcchester/syncchester/releases/download/v0.5.0-beta.4/SyncChester-0.5.0-beta.4-third-party.zip) for both architectures. Check its [manifest](https://github.com/arcchester/syncchester/releases/download/v0.5.0-beta.4/SHA256SUMS-third-party) and [detached signature](https://github.com/arcchester/syncchester/releases/download/v0.5.0-beta.4/SHA256SUMS-third-party.asc) with the same release key. Keep this archive alongside the binaries.
+Read the [security assessment](SECURITY.txt) and [the original release scan](advisories.csv) before deploying this beta. The release includes a [third-party source archive](https://github.com/arcchester/syncchester/releases/download/v0.5.0-beta.4/SyncChester-0.5.0-beta.4-third-party.zip) for both architectures. Check its [manifest](https://github.com/arcchester/syncchester/releases/download/v0.5.0-beta.4/SHA256SUMS-third-party) and [detached signature](https://github.com/arcchester/syncchester/releases/download/v0.5.0-beta.4/SHA256SUMS-third-party.asc) with the same release key. Keep this archive alongside the binaries.
 
 SyncChester is proprietary. Sofentra LLC distributes this beta under a [free internal use license](LICENSE.txt) that includes production. Redistribution of proprietary binaries is prohibited. [Third-party components](THIRD-PARTY.txt) retain their own terms.
 

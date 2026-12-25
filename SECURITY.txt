@@ -1,3 +1,33 @@
+SyncChester · Maintenance update · 25 December 2026
+
+Free Linux and Docker downloads remain available for evaluation. The license
+has not changed. Avoid new production deployments while these findings are
+open. Use synthetic data and isolated systems. No Windows release is planned.
+
+A fresh Trivy scan of the published component inventories found the following
+version matches on AMD64 and ARM64. These do not demonstrate exploitability
+of SyncChester. No patched SyncChester package has been released.
+
+Both 0.5.0-beta.3 and 0.5.0-beta.4
+- Spring Boot Security 4.1.2, critical match CVE-2026-59414. Fixed upstream in 4.1.3.
+  https://spring.io/security/cve-2026-59414/
+- Spring Security Web 7.1.2, medium match CVE-2026-59273. Fixed upstream in 7.1.3.
+  https://spring.io/security/cve-2026-59273/
+- Docker application images still include Ubuntu libc6 2.39-0ubuntu8.13.
+  Ubuntu has released 2.39-0ubuntu8.14 for CVE-2026-146837,
+  CVE-2026-146838 and CVE-2026-148716. The previous glibc exceptions
+  no longer apply. Host updates alone do not update the packaged images.
+  CVE-2026-121757 and CVE-2026-145112 remain deferred in Ubuntu Noble.
+  https://ubuntu.com/security/CVE-2026-148716
+
+0.5.0-beta.3 only
+- Tomcat Embed Core 11.0.27 matches CVE-2026-118028. Beta 4 includes
+  the upstream fix in 11.0.29. Prefer beta 4 for isolated testing.
+  https://tomcat.apache.org/security-11.html
+
+The advisories.csv file records the original beta 4 release scan.
+The following notes describe that historical review.
+
 SyncChester 0.5.0-beta.4 · Linux and Docker security review
 
 Scope
@@ -32,9 +62,7 @@ has no optional conversion modules or locale catalogs and runs as UID
 10001. Do not override LANG, LC_*, GCONV_PATH or NLSPATH or mount
 untrusted libraries. The regex and character conversion cases also require
 control over inputs. Keep resource headroom and review input limits.
-The exception applies only to 0.5.0-beta.4. It ends at 00:00 UTC on 21 January 2027 or earlier if
-fixes or new risk information require review. Recheck before deployment.
-See the four entries in advisories.csv and their upstream references. All remain open.
+The original exception ended early when fixes became available. See the update above.
 The native engine links libc directly. Missing direct symbol imports do not
 rule out indirect calls. Control the process environment, limit untrusted
 input and apply a refreshed image when fixes become available.
